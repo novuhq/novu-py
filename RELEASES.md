@@ -249,3 +249,13 @@ Based on:
 - [python v3.21.0] .
 ### Releases
 - [PyPI v3.21.0] https://pypi.org/project/novu-py/3.21.0 - .
+
+## 2026-12-05 00:20:34
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.813.4 (2.969.7) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [python v3.22.0] .
+### Releases
+- [PyPI v3.22.0] https://pypi.org/project/novu-py/3.22.0 - .

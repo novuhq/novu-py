@@ -77,8 +77,10 @@ class CreateSubscriberTokenRequestDtoTypedDict(TypedDict):
     r"""Profile fields saved on the subscriber when the token is exchanged for an Inbox session. The subscriberId comes from the path."""
     scope: NotRequired[List[SubscriberTokenScopeEnum]]
     r"""Extra permissions granted to the session the token is exchanged for. Defaults to none."""
+    topic: NotRequired[str]
+    r"""Topic key the subscriber may subscribe to. When set, the token is a topic grant instead of a login token: the browser sends it with its subscribe request for this topic, and it lasts at most 60 seconds. Cannot be combined with scope, subscriber, context."""
     expires_in: NotRequired[int]
-    r"""Token lifetime in seconds, from 1 to 3600."""
+    r"""Token lifetime in seconds, from 1 to 3600 for a login token (default 3600), or from 1 to 60 for a topic grant (default 60)."""
 
 
 class CreateSubscriberTokenRequestDto(BaseModel):
@@ -90,15 +92,18 @@ class CreateSubscriberTokenRequestDto(BaseModel):
     scope: Optional[List[SubscriberTokenScopeEnum]] = None
     r"""Extra permissions granted to the session the token is exchanged for. Defaults to none."""
 
-    expires_in: Annotated[Optional[int], pydantic.Field(alias="expiresIn")] = 3600
-    r"""Token lifetime in seconds, from 1 to 3600."""
+    topic: Optional[str] = None
+    r"""Topic key the subscriber may subscribe to. When set, the token is a topic grant instead of a login token: the browser sends it with its subscribe request for this topic, and it lasts at most 60 seconds. Cannot be combined with scope, subscriber, context."""
+
+    expires_in: Annotated[Optional[int], pydantic.Field(alias="expiresIn")] = None
+    r"""Token lifetime in seconds, from 1 to 3600 for a login token (default 3600), or from 1 to 60 for a topic grant (default 60)."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["context", "subscriber", "scope", "expiresIn"])
+        optional_fields = set(["context", "subscriber", "scope", "topic", "expiresIn"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
