@@ -38,7 +38,7 @@ class ActivityNotificationExecutionDetailResponseDtoTypedDict(TypedDict):
     provider_id: NotRequired[ProvidersIDEnum]
     r"""Provider ID of the execution"""
     raw: NotRequired[Nullable[str]]
-    r"""Raw data of the execution"""
+    r"""Raw data of the execution. Left out for API key and OAuth requests, since it can hold provider credentials."""
 
 
 class ActivityNotificationExecutionDetailResponseDto(BaseModel):
@@ -69,7 +69,7 @@ class ActivityNotificationExecutionDetailResponseDto(BaseModel):
     r"""Provider ID of the execution"""
 
     raw: OptionalNullable[str] = UNSET
-    r"""Raw data of the execution"""
+    r"""Raw data of the execution. Left out for API key and OAuth requests, since it can hold provider credentials."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

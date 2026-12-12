@@ -1,20 +1,22 @@
 # Method
 
-Optional HTTP method override for this webhook. Defaults to the integration-level method.
+HTTP method sent to the platform.
 
 ## Example Usage
 
 ```python
 from novu_py.models import Method
 
-value = Method.POST
+value = Method.GET
 ```
 
 
 ## Values
 
-| Name    | Value   |
-| ------- | ------- |
-| `POST`  | POST    |
-| `PUT`   | PUT     |
-| `PATCH` | PATCH   |
+| Name     | Value    |
+| -------- | -------- |
+| `GET`    | GET      |
+| `POST`   | POST     |
+| `PUT`    | PUT      |
+| `PATCH`  | PATCH    |
+| `DELETE` | DELETE   |
