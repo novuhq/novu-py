@@ -11,6 +11,34 @@ if TYPE_CHECKING:
         ActivitiesResponseDto,
         ActivitiesResponseDtoTypedDict,
     )
+    from .activitycontroller_getlogsop import (
+        ActivityControllerGetLogsRequest,
+        ActivityControllerGetLogsRequestTypedDict,
+        ActivityControllerGetLogsResponse,
+        ActivityControllerGetLogsResponseTypedDict,
+        QueryParamMethod,
+        QueryParamSource,
+    )
+    from .activitycontroller_getrequesttracesop import (
+        ActivityControllerGetRequestTracesRequest,
+        ActivityControllerGetRequestTracesRequestTypedDict,
+        ActivityControllerGetRequestTracesResponse,
+        ActivityControllerGetRequestTracesResponseTypedDict,
+    )
+    from .activitycontroller_getworkflowrunop import (
+        ActivityControllerGetWorkflowRunRequest,
+        ActivityControllerGetWorkflowRunRequestTypedDict,
+        ActivityControllerGetWorkflowRunResponse,
+        ActivityControllerGetWorkflowRunResponseTypedDict,
+    )
+    from .activitycontroller_getworkflowrunsop import (
+        ActivityControllerGetWorkflowRunsRequest,
+        ActivityControllerGetWorkflowRunsRequestTypedDict,
+        ActivityControllerGetWorkflowRunsResponse,
+        ActivityControllerGetWorkflowRunsResponseTypedDict,
+        QueryParamSeverity,
+        Statuses,
+    )
     from .activitynotificationexecutiondetailresponsedto import (
         ActivityNotificationExecutionDetailResponseDto,
         ActivityNotificationExecutionDetailResponseDtoTypedDict,
@@ -59,6 +87,10 @@ if TYPE_CHECKING:
         ReplyPolicy,
         SubscriberAccess,
     )
+    from .agentintegrationplatformeventsdto import (
+        AgentIntegrationPlatformEventsDto,
+        AgentIntegrationPlatformEventsDtoTypedDict,
+    )
     from .agentintegrationresponsedto import (
         AgentIntegrationResponseDto,
         AgentIntegrationResponseDtoTypedDict,
@@ -68,6 +100,10 @@ if TYPE_CHECKING:
     from .agentintegrationresponseintegrationdto import (
         AgentIntegrationResponseIntegrationDto,
         AgentIntegrationResponseIntegrationDtoTypedDict,
+    )
+    from .agentintegrationresponseplatformeventsdto import (
+        AgentIntegrationResponsePlatformEventsDto,
+        AgentIntegrationResponsePlatformEventsDtoTypedDict,
     )
     from .agentintegrationscontroller_addagentintegrationop import (
         AgentIntegrationsControllerAddAgentIntegrationRequest,
@@ -741,7 +777,7 @@ if TYPE_CHECKING:
     from .digesttimedconfigdto import (
         DigestTimedConfigDto,
         DigestTimedConfigDtoTypedDict,
-        DigestTimedConfigDtoWeekDays,
+        WeekDays,
     )
     from .digesttimedmetadata import (
         DigestTimedMetadata,
@@ -770,8 +806,8 @@ if TYPE_CHECKING:
     from .domaindiagnosticissuedto import (
         DomainDiagnosticIssueDto,
         DomainDiagnosticIssueDtoCode,
+        DomainDiagnosticIssueDtoSeverity,
         DomainDiagnosticIssueDtoTypedDict,
-        Severity,
     )
     from .domainresponsedto import (
         DomainResponseDto,
@@ -1037,7 +1073,7 @@ if TYPE_CHECKING:
     from .errordto import (
         ErrorDto,
         ErrorDtoData,
-        Message,
+        ErrorDtoMessage,
         Message4,
         Message4TypedDict,
         Message5,
@@ -1203,6 +1239,14 @@ if TYPE_CHECKING:
         Workflow,
         WorkflowTypedDict,
     )
+    from .getrequestresponsedto import (
+        GetRequestResponseDto,
+        GetRequestResponseDtoTypedDict,
+    )
+    from .getrequestsresponsedto import (
+        GetRequestsResponseDto,
+        GetRequestsResponseDtoTypedDict,
+    )
     from .getsubscribernotificationscountresponsedto import (
         GetSubscriberNotificationsCountResponseDto,
         GetSubscriberNotificationsCountResponseDtoTypedDict,
@@ -1216,6 +1260,30 @@ if TYPE_CHECKING:
     from .getsubscriberpreferencesdto import (
         GetSubscriberPreferencesDto,
         GetSubscriberPreferencesDtoTypedDict,
+    )
+    from .getworkflowrunresponsedto import (
+        GetWorkflowRunResponseDto,
+        GetWorkflowRunResponseDtoDeliveryLifecycleDetail,
+        GetWorkflowRunResponseDtoDeliveryLifecycleStatus,
+        GetWorkflowRunResponseDtoSeverity,
+        GetWorkflowRunResponseDtoStatus,
+        GetWorkflowRunResponseDtoTypedDict,
+    )
+    from .getworkflowrunsdto import (
+        DeliveryLifecycleDetail,
+        DeliveryLifecycleStatus,
+        GetWorkflowRunsDto,
+        GetWorkflowRunsDtoStatus,
+        GetWorkflowRunsDtoTypedDict,
+        Severity,
+    )
+    from .getworkflowrunsresponsedto import (
+        GetWorkflowRunsResponseDto,
+        GetWorkflowRunsResponseDtoTypedDict,
+        Next,
+        NextTypedDict,
+        Previous,
+        PreviousTypedDict,
     )
     from .grafanaoncallintegrationendpointdto import (
         GrafanaOnCallIntegrationEndpointDto,
@@ -1742,6 +1810,25 @@ if TYPE_CHECKING:
     )
     from .phoneendpointdto import PhoneEndpointDto, PhoneEndpointDtoTypedDict
     from .planusagedto import PlanUsageDto, PlanUsageDtoTypedDict
+    from .platformapicontroller_callplatformapiop import (
+        PlatformAPIControllerCallPlatformAPIRequest,
+        PlatformAPIControllerCallPlatformAPIRequestTypedDict,
+        PlatformAPIControllerCallPlatformAPIResponse,
+        PlatformAPIControllerCallPlatformAPIResponseTypedDict,
+    )
+    from .platformapiproxyrequestdto import (
+        Method,
+        PlatformAPIProxyRequestDto,
+        PlatformAPIProxyRequestDtoBody,
+        PlatformAPIProxyRequestDtoBodyTypedDict,
+        PlatformAPIProxyRequestDtoTypedDict,
+    )
+    from .platformapiproxyresponsedto import (
+        PlatformAPIProxyResponseDto,
+        PlatformAPIProxyResponseDtoBody,
+        PlatformAPIProxyResponseDtoBodyTypedDict,
+        PlatformAPIProxyResponseDtoTypedDict,
+    )
     from .preferencelevelenum import PreferenceLevelEnum
     from .preferenceoverridesourceenum import PreferenceOverrideSourceEnum
     from .preferencesrequestdto import (
@@ -1803,6 +1890,13 @@ if TYPE_CHECKING:
         RemoveSubscriberResponseDtoTypedDict,
     )
     from .replycallback import ReplyCallback, ReplyCallbackTypedDict
+    from .requestlogresponsedto import (
+        RequestLogResponseDto,
+        RequestLogResponseDtoTypedDict,
+        Source,
+        TransactionID,
+        TransactionIDTypedDict,
+    )
     from .resolvedto import ResolveDto, ResolveDtoTypedDict
     from .resourcedependencydto import (
         ResourceDependencyDto,
@@ -1898,6 +1992,12 @@ if TYPE_CHECKING:
         SnoozeSubscriberNotificationDtoTypedDict,
     )
     from .stepcontentissuedto import StepContentIssueDto, StepContentIssueDtoTypedDict
+    from .stepexecutiondetaildto import (
+        Raw,
+        RawTypedDict,
+        StepExecutionDetailDto,
+        StepExecutionDetailDtoTypedDict,
+    )
     from .stepfilterdto import StepFilterDto, StepFilterDtoTypedDict, StepFilterDtoValue
     from .stepintegrationissue import (
         StepIntegrationIssue,
@@ -1907,6 +2007,7 @@ if TYPE_CHECKING:
     from .stepissueseverityenum import StepIssueSeverityEnum
     from .steplistresponsedto import StepListResponseDto, StepListResponseDtoTypedDict
     from .stepresponsedto import StepResponseDto, StepResponseDtoTypedDict
+    from .steprundto import StepRunDto, StepRunDtoStatus, StepRunDtoTypedDict
     from .stepsoverrides import StepsOverrides, StepsOverridesTypedDict
     from .steptypeenum import StepTypeEnum
     from .subscriberchanneldto import (
@@ -2013,7 +2114,7 @@ if TYPE_CHECKING:
         SubscribersControllerGetSubscriberNotificationsCountResponseTypedDict,
     )
     from .subscriberscontroller_getsubscribernotificationsop import (
-        QueryParamSeverity,
+        SubscribersControllerGetSubscriberNotificationsQueryParamSeverity,
         SubscribersControllerGetSubscriberNotificationsRequest,
         SubscribersControllerGetSubscriberNotificationsRequestTypedDict,
         SubscribersControllerGetSubscriberNotificationsResponse,
@@ -2175,6 +2276,10 @@ if TYPE_CHECKING:
         SubscribersV1ControllerUpdateSubscriberOnlineFlagResponseTypedDict,
     )
     from .subscribertokenscopeenum import SubscriberTokenScopeEnum
+    from .subscribertokenssettingsdto import (
+        SubscriberTokensSettingsDto,
+        SubscriberTokensSettingsDtoTypedDict,
+    )
     from .subscriberworkflowpreferencedto import (
         SubscriberWorkflowPreferenceDto,
         SubscriberWorkflowPreferenceDtoTypedDict,
@@ -2274,7 +2379,7 @@ if TYPE_CHECKING:
         OrdinalValue,
         TimedConfig,
         TimedConfigTypedDict,
-        WeekDays,
+        TimedConfigWeekDays,
     )
     from .timerangedto import TimeRangeDto, TimeRangeDtoTypedDict
     from .timeunitenum import TimeUnitEnum
@@ -2314,8 +2419,8 @@ if TYPE_CHECKING:
         ToolStepUpsertDtoTypedDict,
     )
     from .toolwebhookendpointdto import (
-        Method,
         ToolWebhookEndpointDto,
+        ToolWebhookEndpointDtoMethod,
         ToolWebhookEndpointDtoTypedDict,
     )
     from .topicdto import TopicDto, TopicDtoTypedDict
@@ -2398,6 +2503,20 @@ if TYPE_CHECKING:
         TopicsV1ControllerGetTopicSubscriberRequestTypedDict,
         TopicsV1ControllerGetTopicSubscriberResponse,
         TopicsV1ControllerGetTopicSubscriberResponseTypedDict,
+    )
+    from .traceresponsedto import (
+        ExternalSubscriberID,
+        ExternalSubscriberIDTypedDict,
+        Message,
+        MessageTypedDict,
+        RawData,
+        RawDataTypedDict,
+        SubscriberID,
+        SubscriberIDTypedDict,
+        TraceResponseDto,
+        TraceResponseDtoTypedDict,
+        UserID,
+        UserIDTypedDict,
     )
     from .translationcontroller_createtranslationendpointop import (
         TranslationControllerCreateTranslationEndpointRequest,
@@ -2743,6 +2862,11 @@ if TYPE_CHECKING:
         WorkflowResponseDtoUpdatedByTypedDict,
     )
     from .workflowresponsedtosortfield import WorkflowResponseDtoSortField
+    from .workflowrunstepsdetailsdto import (
+        WorkflowRunStepsDetailsDto,
+        WorkflowRunStepsDetailsDtoStatus,
+        WorkflowRunStepsDetailsDtoTypedDict,
+    )
     from .workflowstatusenum import WorkflowStatusEnum
     from .workspacedto import WorkspaceDto, WorkspaceDtoTypedDict
 
@@ -2756,6 +2880,22 @@ __all__ = [
     "ActionType",
     "ActivitiesResponseDto",
     "ActivitiesResponseDtoTypedDict",
+    "ActivityControllerGetLogsRequest",
+    "ActivityControllerGetLogsRequestTypedDict",
+    "ActivityControllerGetLogsResponse",
+    "ActivityControllerGetLogsResponseTypedDict",
+    "ActivityControllerGetRequestTracesRequest",
+    "ActivityControllerGetRequestTracesRequestTypedDict",
+    "ActivityControllerGetRequestTracesResponse",
+    "ActivityControllerGetRequestTracesResponseTypedDict",
+    "ActivityControllerGetWorkflowRunRequest",
+    "ActivityControllerGetWorkflowRunRequestTypedDict",
+    "ActivityControllerGetWorkflowRunResponse",
+    "ActivityControllerGetWorkflowRunResponseTypedDict",
+    "ActivityControllerGetWorkflowRunsRequest",
+    "ActivityControllerGetWorkflowRunsRequestTypedDict",
+    "ActivityControllerGetWorkflowRunsResponse",
+    "ActivityControllerGetWorkflowRunsResponseTypedDict",
     "ActivityNotificationExecutionDetailResponseDto",
     "ActivityNotificationExecutionDetailResponseDtoTypedDict",
     "ActivityNotificationJobResponseDto",
@@ -2787,10 +2927,14 @@ __all__ = [
     "Agent",
     "AgentBehaviorDto",
     "AgentBehaviorDtoTypedDict",
+    "AgentIntegrationPlatformEventsDto",
+    "AgentIntegrationPlatformEventsDtoTypedDict",
     "AgentIntegrationResponseDto",
     "AgentIntegrationResponseDtoTypedDict",
     "AgentIntegrationResponseIntegrationDto",
     "AgentIntegrationResponseIntegrationDtoTypedDict",
+    "AgentIntegrationResponsePlatformEventsDto",
+    "AgentIntegrationResponsePlatformEventsDtoTypedDict",
     "AgentIntegrationSummaryDto",
     "AgentIntegrationSummaryDtoTypedDict",
     "AgentIntegrationsControllerAddAgentIntegrationRequest",
@@ -3216,6 +3360,8 @@ __all__ = [
     "DeleteTopicSubscriptionsRequestDtoTypedDict",
     "DeleteTopicSubscriptionsResponseDto",
     "DeleteTopicSubscriptionsResponseDtoTypedDict",
+    "DeliveryLifecycleDetail",
+    "DeliveryLifecycleStatus",
     "DependencyReasonEnum",
     "DiagnoseDomainResponseDto",
     "DiagnoseDomainResponseDtoTypedDict",
@@ -3259,7 +3405,6 @@ __all__ = [
     "DigestStepUpsertDtoTypedDict",
     "DigestTimedConfigDto",
     "DigestTimedConfigDtoTypedDict",
-    "DigestTimedConfigDtoWeekDays",
     "DigestTimedMetadata",
     "DigestTimedMetadataType",
     "DigestTimedMetadataTypedDict",
@@ -3276,6 +3421,7 @@ __all__ = [
     "DomainDiagnosticCheckDtoTypedDict",
     "DomainDiagnosticIssueDto",
     "DomainDiagnosticIssueDtoCode",
+    "DomainDiagnosticIssueDtoSeverity",
     "DomainDiagnosticIssueDtoTypedDict",
     "DomainResponseDto",
     "DomainResponseDtoStatus",
@@ -3458,6 +3604,7 @@ __all__ = [
     "EnvironmentsControllerV1UpdateMyEnvironmentResponseTypedDict",
     "ErrorDto",
     "ErrorDtoData",
+    "ErrorDtoMessage",
     "EventBody",
     "EventBodyTypedDict",
     "EventsControllerBroadcastEventToAllRequest",
@@ -3480,6 +3627,8 @@ __all__ = [
     "ExecutionDetailsStatusEnum",
     "ExpectedDNSRecordDto",
     "ExpectedDNSRecordDtoTypedDict",
+    "ExternalSubscriberID",
+    "ExternalSubscriberIDTypedDict",
     "FailedOperationDto",
     "FailedOperationDtoTypedDict",
     "FailedWorkflowDto",
@@ -3563,12 +3712,27 @@ __all__ = [
     "GetMasterJSONResponseDtoTypedDict",
     "GetPreferencesResponseDto",
     "GetPreferencesResponseDtoTypedDict",
+    "GetRequestResponseDto",
+    "GetRequestResponseDtoTypedDict",
+    "GetRequestsResponseDto",
+    "GetRequestsResponseDtoTypedDict",
     "GetSubscriberNotificationsCountResponseDto",
     "GetSubscriberNotificationsCountResponseDtoTypedDict",
     "GetSubscriberNotificationsResponseDto",
     "GetSubscriberNotificationsResponseDtoTypedDict",
     "GetSubscriberPreferencesDto",
     "GetSubscriberPreferencesDtoTypedDict",
+    "GetWorkflowRunResponseDto",
+    "GetWorkflowRunResponseDtoDeliveryLifecycleDetail",
+    "GetWorkflowRunResponseDtoDeliveryLifecycleStatus",
+    "GetWorkflowRunResponseDtoSeverity",
+    "GetWorkflowRunResponseDtoStatus",
+    "GetWorkflowRunResponseDtoTypedDict",
+    "GetWorkflowRunsDto",
+    "GetWorkflowRunsDtoStatus",
+    "GetWorkflowRunsDtoTypedDict",
+    "GetWorkflowRunsResponseDto",
+    "GetWorkflowRunsResponseDtoTypedDict",
     "GrafanaOnCallIntegrationEndpointDto",
     "GrafanaOnCallIntegrationEndpointDtoTypedDict",
     "GroupPreferenceFilterDetailsDto",
@@ -3830,6 +3994,7 @@ __all__ = [
     "MessageTemplateDto",
     "MessageTemplateDtoTypedDict",
     "MessageTemplateTypedDict",
+    "MessageTypedDict",
     "MessageValidationErrorDto4",
     "MessageValidationErrorDto4TypedDict",
     "MessageValidationErrorDto5",
@@ -3875,6 +4040,8 @@ __all__ = [
     "MsTeamsChannelEndpointDtoTypedDict",
     "MsTeamsUserEndpointDto",
     "MsTeamsUserEndpointDtoTypedDict",
+    "Next",
+    "NextTypedDict",
     "Nine",
     "NineTypedDict",
     "NoResponseError",
@@ -3952,6 +4119,18 @@ __all__ = [
     "PlaceholderTypedDict",
     "PlanUsageDto",
     "PlanUsageDtoTypedDict",
+    "PlatformAPIControllerCallPlatformAPIRequest",
+    "PlatformAPIControllerCallPlatformAPIRequestTypedDict",
+    "PlatformAPIControllerCallPlatformAPIResponse",
+    "PlatformAPIControllerCallPlatformAPIResponseTypedDict",
+    "PlatformAPIProxyRequestDto",
+    "PlatformAPIProxyRequestDtoBody",
+    "PlatformAPIProxyRequestDtoBodyTypedDict",
+    "PlatformAPIProxyRequestDtoTypedDict",
+    "PlatformAPIProxyResponseDto",
+    "PlatformAPIProxyResponseDtoBody",
+    "PlatformAPIProxyResponseDtoBodyTypedDict",
+    "PlatformAPIProxyResponseDtoTypedDict",
     "PreferenceLevelEnum",
     "PreferenceOverrideSourceEnum",
     "PreferencesModel",
@@ -3970,6 +4149,8 @@ __all__ = [
     "PreviewPayloadDtoContext2TypedDict",
     "PreviewPayloadDtoContextTypedDict",
     "PreviewPayloadDtoTypedDict",
+    "Previous",
+    "PreviousTypedDict",
     "ProviderID",
     "Providers",
     "ProvidersIDEnum",
@@ -3998,8 +4179,14 @@ __all__ = [
     "PushStepUpsertDtoTypedDict",
     "QueryParamChannel",
     "QueryParamConnectionMode",
+    "QueryParamMethod",
     "QueryParamOrderDirection",
     "QueryParamSeverity",
+    "QueryParamSource",
+    "Raw",
+    "RawData",
+    "RawDataTypedDict",
+    "RawTypedDict",
     "ReasonCode",
     "RedirectDto",
     "RedirectDtoTypedDict",
@@ -4011,6 +4198,8 @@ __all__ = [
     "ReplyCallbackTypedDict",
     "ReplyPolicy",
     "ReplyTypedDict",
+    "RequestLogResponseDto",
+    "RequestLogResponseDtoTypedDict",
     "ResolveDto",
     "ResolveDtoTypedDict",
     "ResourceDependencyDto",
@@ -4089,11 +4278,15 @@ __all__ = [
     "SmsStepUpsertDtoTypedDict",
     "SnoozeSubscriberNotificationDto",
     "SnoozeSubscriberNotificationDtoTypedDict",
+    "Source",
     "SourceResource",
     "SourceResourceTypedDict",
     "Status",
+    "Statuses",
     "StepContentIssueDto",
     "StepContentIssueDtoTypedDict",
+    "StepExecutionDetailDto",
+    "StepExecutionDetailDtoTypedDict",
     "StepFilterDto",
     "StepFilterDtoTypedDict",
     "StepFilterDtoValue",
@@ -4106,6 +4299,9 @@ __all__ = [
     "StepListResponseDtoTypedDict",
     "StepResponseDto",
     "StepResponseDtoTypedDict",
+    "StepRunDto",
+    "StepRunDtoStatus",
+    "StepRunDtoTypedDict",
     "StepTypeEnum",
     "StepsModel",
     "StepsModelTypedDict",
@@ -4122,6 +4318,8 @@ __all__ = [
     "SubscriberFeedResponseDtoTypedDict",
     "SubscriberGlobalPreferenceDto",
     "SubscriberGlobalPreferenceDtoTypedDict",
+    "SubscriberID",
+    "SubscriberIDTypedDict",
     "SubscriberPayloadDto",
     "SubscriberPayloadDtoTypedDict",
     "SubscriberPreferenceChannels",
@@ -4137,6 +4335,8 @@ __all__ = [
     "SubscriberResponseDtoOptionalTypedDict",
     "SubscriberResponseDtoTypedDict",
     "SubscriberTokenScopeEnum",
+    "SubscriberTokensSettingsDto",
+    "SubscriberTokensSettingsDtoTypedDict",
     "SubscriberTypedDict",
     "SubscriberWorkflowPreferenceDto",
     "SubscriberWorkflowPreferenceDtoTypedDict",
@@ -4180,6 +4380,7 @@ __all__ = [
     "SubscribersControllerGetSubscriberNotificationsCountRequestTypedDict",
     "SubscribersControllerGetSubscriberNotificationsCountResponse",
     "SubscribersControllerGetSubscriberNotificationsCountResponseTypedDict",
+    "SubscribersControllerGetSubscriberNotificationsQueryParamSeverity",
     "SubscribersControllerGetSubscriberNotificationsRequest",
     "SubscribersControllerGetSubscriberNotificationsRequestTypedDict",
     "SubscribersControllerGetSubscriberNotificationsResponse",
@@ -4368,6 +4569,7 @@ __all__ = [
     "TimeUnitEnum",
     "TimedConfig",
     "TimedConfigTypedDict",
+    "TimedConfigWeekDays",
     "To",
     "To1",
     "To1TypedDict",
@@ -4395,6 +4597,7 @@ __all__ = [
     "ToolStepUpsertDtoControlValuesTypedDict",
     "ToolStepUpsertDtoTypedDict",
     "ToolWebhookEndpointDto",
+    "ToolWebhookEndpointDtoMethod",
     "ToolWebhookEndpointDtoTypedDict",
     "TopicDto",
     "TopicDtoTypedDict",
@@ -4456,6 +4659,10 @@ __all__ = [
     "TopicsV1ControllerGetTopicSubscriberRequestTypedDict",
     "TopicsV1ControllerGetTopicSubscriberResponse",
     "TopicsV1ControllerGetTopicSubscriberResponseTypedDict",
+    "TraceResponseDto",
+    "TraceResponseDtoTypedDict",
+    "TransactionID",
+    "TransactionIDTypedDict",
     "TranslationControllerCreateTranslationEndpointRequest",
     "TranslationControllerCreateTranslationEndpointRequestTypedDict",
     "TranslationControllerDeleteTranslationEndpointPathParamResourceType",
@@ -4595,6 +4802,8 @@ __all__ = [
     "User",
     "UserAll",
     "UserAllTypedDict",
+    "UserID",
+    "UserIDTypedDict",
     "UserTypedDict",
     "UserWorkflowPreferencesDto",
     "UserWorkflowPreferencesDtoTypedDict",
@@ -4699,6 +4908,9 @@ __all__ = [
     "WorkflowResponseDtoUpdatedBy",
     "WorkflowResponseDtoUpdatedByTypedDict",
     "WorkflowResponseTypedDict",
+    "WorkflowRunStepsDetailsDto",
+    "WorkflowRunStepsDetailsDtoStatus",
+    "WorkflowRunStepsDetailsDtoTypedDict",
     "WorkflowStatusEnum",
     "WorkflowTypedDict",
     "WorkspaceDto",
@@ -4710,6 +4922,26 @@ _dynamic_imports: dict[str, str] = {
     "ActionDtoTypedDict": ".actiondto",
     "ActivitiesResponseDto": ".activitiesresponsedto",
     "ActivitiesResponseDtoTypedDict": ".activitiesresponsedto",
+    "ActivityControllerGetLogsRequest": ".activitycontroller_getlogsop",
+    "ActivityControllerGetLogsRequestTypedDict": ".activitycontroller_getlogsop",
+    "ActivityControllerGetLogsResponse": ".activitycontroller_getlogsop",
+    "ActivityControllerGetLogsResponseTypedDict": ".activitycontroller_getlogsop",
+    "QueryParamMethod": ".activitycontroller_getlogsop",
+    "QueryParamSource": ".activitycontroller_getlogsop",
+    "ActivityControllerGetRequestTracesRequest": ".activitycontroller_getrequesttracesop",
+    "ActivityControllerGetRequestTracesRequestTypedDict": ".activitycontroller_getrequesttracesop",
+    "ActivityControllerGetRequestTracesResponse": ".activitycontroller_getrequesttracesop",
+    "ActivityControllerGetRequestTracesResponseTypedDict": ".activitycontroller_getrequesttracesop",
+    "ActivityControllerGetWorkflowRunRequest": ".activitycontroller_getworkflowrunop",
+    "ActivityControllerGetWorkflowRunRequestTypedDict": ".activitycontroller_getworkflowrunop",
+    "ActivityControllerGetWorkflowRunResponse": ".activitycontroller_getworkflowrunop",
+    "ActivityControllerGetWorkflowRunResponseTypedDict": ".activitycontroller_getworkflowrunop",
+    "ActivityControllerGetWorkflowRunsRequest": ".activitycontroller_getworkflowrunsop",
+    "ActivityControllerGetWorkflowRunsRequestTypedDict": ".activitycontroller_getworkflowrunsop",
+    "ActivityControllerGetWorkflowRunsResponse": ".activitycontroller_getworkflowrunsop",
+    "ActivityControllerGetWorkflowRunsResponseTypedDict": ".activitycontroller_getworkflowrunsop",
+    "QueryParamSeverity": ".activitycontroller_getworkflowrunsop",
+    "Statuses": ".activitycontroller_getworkflowrunsop",
     "ActivityNotificationExecutionDetailResponseDto": ".activitynotificationexecutiondetailresponsedto",
     "ActivityNotificationExecutionDetailResponseDtoTypedDict": ".activitynotificationexecutiondetailresponsedto",
     "ActivityNotificationJobResponseDto": ".activitynotificationjobresponsedto",
@@ -4742,12 +4974,16 @@ _dynamic_imports: dict[str, str] = {
     "AgentBehaviorDtoTypedDict": ".agentbehaviordto",
     "ReplyPolicy": ".agentbehaviordto",
     "SubscriberAccess": ".agentbehaviordto",
+    "AgentIntegrationPlatformEventsDto": ".agentintegrationplatformeventsdto",
+    "AgentIntegrationPlatformEventsDtoTypedDict": ".agentintegrationplatformeventsdto",
     "AgentIntegrationResponseDto": ".agentintegrationresponsedto",
     "AgentIntegrationResponseDtoTypedDict": ".agentintegrationresponsedto",
     "ConnectedAt": ".agentintegrationresponsedto",
     "ConnectedAtTypedDict": ".agentintegrationresponsedto",
     "AgentIntegrationResponseIntegrationDto": ".agentintegrationresponseintegrationdto",
     "AgentIntegrationResponseIntegrationDtoTypedDict": ".agentintegrationresponseintegrationdto",
+    "AgentIntegrationResponsePlatformEventsDto": ".agentintegrationresponseplatformeventsdto",
+    "AgentIntegrationResponsePlatformEventsDtoTypedDict": ".agentintegrationresponseplatformeventsdto",
     "AgentIntegrationsControllerAddAgentIntegrationRequest": ".agentintegrationscontroller_addagentintegrationop",
     "AgentIntegrationsControllerAddAgentIntegrationRequestTypedDict": ".agentintegrationscontroller_addagentintegrationop",
     "AgentIntegrationsControllerAddAgentIntegrationResponse": ".agentintegrationscontroller_addagentintegrationop",
@@ -5236,7 +5472,7 @@ _dynamic_imports: dict[str, str] = {
     "DigestStepUpsertDtoTypedDict": ".digeststepupsertdto",
     "DigestTimedConfigDto": ".digesttimedconfigdto",
     "DigestTimedConfigDtoTypedDict": ".digesttimedconfigdto",
-    "DigestTimedConfigDtoWeekDays": ".digesttimedconfigdto",
+    "WeekDays": ".digesttimedconfigdto",
     "DigestTimedMetadata": ".digesttimedmetadata",
     "DigestTimedMetadataType": ".digesttimedmetadata",
     "DigestTimedMetadataTypedDict": ".digesttimedmetadata",
@@ -5255,8 +5491,8 @@ _dynamic_imports: dict[str, str] = {
     "DomainDiagnosticCheckDtoTypedDict": ".domaindiagnosticcheckdto",
     "DomainDiagnosticIssueDto": ".domaindiagnosticissuedto",
     "DomainDiagnosticIssueDtoCode": ".domaindiagnosticissuedto",
+    "DomainDiagnosticIssueDtoSeverity": ".domaindiagnosticissuedto",
     "DomainDiagnosticIssueDtoTypedDict": ".domaindiagnosticissuedto",
-    "Severity": ".domaindiagnosticissuedto",
     "DomainResponseDto": ".domainresponsedto",
     "DomainResponseDtoStatus": ".domainresponsedto",
     "DomainResponseDtoTypedDict": ".domainresponsedto",
@@ -5435,7 +5671,7 @@ _dynamic_imports: dict[str, str] = {
     "EnvironmentVariableWorkflowInfoDtoTypedDict": ".environmentvariableworkflowinfodto",
     "ErrorDto": ".errordto",
     "ErrorDtoData": ".errordto",
-    "Message": ".errordto",
+    "ErrorDtoMessage": ".errordto",
     "Message4": ".errordto",
     "Message4TypedDict": ".errordto",
     "Message5": ".errordto",
@@ -5564,6 +5800,10 @@ _dynamic_imports: dict[str, str] = {
     "GetPreferencesResponseDtoTypedDict": ".getpreferencesresponsedto",
     "Workflow": ".getpreferencesresponsedto",
     "WorkflowTypedDict": ".getpreferencesresponsedto",
+    "GetRequestResponseDto": ".getrequestresponsedto",
+    "GetRequestResponseDtoTypedDict": ".getrequestresponsedto",
+    "GetRequestsResponseDto": ".getrequestsresponsedto",
+    "GetRequestsResponseDtoTypedDict": ".getrequestsresponsedto",
     "GetSubscriberNotificationsCountResponseDto": ".getsubscribernotificationscountresponsedto",
     "GetSubscriberNotificationsCountResponseDtoTypedDict": ".getsubscribernotificationscountresponsedto",
     "Filter": ".getsubscribernotificationsresponsedto",
@@ -5572,6 +5812,24 @@ _dynamic_imports: dict[str, str] = {
     "GetSubscriberNotificationsResponseDtoTypedDict": ".getsubscribernotificationsresponsedto",
     "GetSubscriberPreferencesDto": ".getsubscriberpreferencesdto",
     "GetSubscriberPreferencesDtoTypedDict": ".getsubscriberpreferencesdto",
+    "GetWorkflowRunResponseDto": ".getworkflowrunresponsedto",
+    "GetWorkflowRunResponseDtoDeliveryLifecycleDetail": ".getworkflowrunresponsedto",
+    "GetWorkflowRunResponseDtoDeliveryLifecycleStatus": ".getworkflowrunresponsedto",
+    "GetWorkflowRunResponseDtoSeverity": ".getworkflowrunresponsedto",
+    "GetWorkflowRunResponseDtoStatus": ".getworkflowrunresponsedto",
+    "GetWorkflowRunResponseDtoTypedDict": ".getworkflowrunresponsedto",
+    "DeliveryLifecycleDetail": ".getworkflowrunsdto",
+    "DeliveryLifecycleStatus": ".getworkflowrunsdto",
+    "GetWorkflowRunsDto": ".getworkflowrunsdto",
+    "GetWorkflowRunsDtoStatus": ".getworkflowrunsdto",
+    "GetWorkflowRunsDtoTypedDict": ".getworkflowrunsdto",
+    "Severity": ".getworkflowrunsdto",
+    "GetWorkflowRunsResponseDto": ".getworkflowrunsresponsedto",
+    "GetWorkflowRunsResponseDtoTypedDict": ".getworkflowrunsresponsedto",
+    "Next": ".getworkflowrunsresponsedto",
+    "NextTypedDict": ".getworkflowrunsresponsedto",
+    "Previous": ".getworkflowrunsresponsedto",
+    "PreviousTypedDict": ".getworkflowrunsresponsedto",
     "GrafanaOnCallIntegrationEndpointDto": ".grafanaoncallintegrationendpointdto",
     "GrafanaOnCallIntegrationEndpointDtoTypedDict": ".grafanaoncallintegrationendpointdto",
     "GroupPreferenceFilterDetailsDto": ".grouppreferencefilterdetailsdto",
@@ -5931,6 +6189,19 @@ _dynamic_imports: dict[str, str] = {
     "PhoneEndpointDtoTypedDict": ".phoneendpointdto",
     "PlanUsageDto": ".planusagedto",
     "PlanUsageDtoTypedDict": ".planusagedto",
+    "PlatformAPIControllerCallPlatformAPIRequest": ".platformapicontroller_callplatformapiop",
+    "PlatformAPIControllerCallPlatformAPIRequestTypedDict": ".platformapicontroller_callplatformapiop",
+    "PlatformAPIControllerCallPlatformAPIResponse": ".platformapicontroller_callplatformapiop",
+    "PlatformAPIControllerCallPlatformAPIResponseTypedDict": ".platformapicontroller_callplatformapiop",
+    "Method": ".platformapiproxyrequestdto",
+    "PlatformAPIProxyRequestDto": ".platformapiproxyrequestdto",
+    "PlatformAPIProxyRequestDtoBody": ".platformapiproxyrequestdto",
+    "PlatformAPIProxyRequestDtoBodyTypedDict": ".platformapiproxyrequestdto",
+    "PlatformAPIProxyRequestDtoTypedDict": ".platformapiproxyrequestdto",
+    "PlatformAPIProxyResponseDto": ".platformapiproxyresponsedto",
+    "PlatformAPIProxyResponseDtoBody": ".platformapiproxyresponsedto",
+    "PlatformAPIProxyResponseDtoBodyTypedDict": ".platformapiproxyresponsedto",
+    "PlatformAPIProxyResponseDtoTypedDict": ".platformapiproxyresponsedto",
     "PreferenceLevelEnum": ".preferencelevelenum",
     "PreferenceOverrideSourceEnum": ".preferenceoverridesourceenum",
     "PreferencesRequestDto": ".preferencesrequestdto",
@@ -5983,6 +6254,11 @@ _dynamic_imports: dict[str, str] = {
     "RemoveSubscriberResponseDtoTypedDict": ".removesubscriberresponsedto",
     "ReplyCallback": ".replycallback",
     "ReplyCallbackTypedDict": ".replycallback",
+    "RequestLogResponseDto": ".requestlogresponsedto",
+    "RequestLogResponseDtoTypedDict": ".requestlogresponsedto",
+    "Source": ".requestlogresponsedto",
+    "TransactionID": ".requestlogresponsedto",
+    "TransactionIDTypedDict": ".requestlogresponsedto",
     "ResolveDto": ".resolvedto",
     "ResolveDtoTypedDict": ".resolvedto",
     "ResourceDependencyDto": ".resourcedependencydto",
@@ -6063,6 +6339,10 @@ _dynamic_imports: dict[str, str] = {
     "SnoozeSubscriberNotificationDtoTypedDict": ".snoozesubscribernotificationdto",
     "StepContentIssueDto": ".stepcontentissuedto",
     "StepContentIssueDtoTypedDict": ".stepcontentissuedto",
+    "Raw": ".stepexecutiondetaildto",
+    "RawTypedDict": ".stepexecutiondetaildto",
+    "StepExecutionDetailDto": ".stepexecutiondetaildto",
+    "StepExecutionDetailDtoTypedDict": ".stepexecutiondetaildto",
     "StepFilterDto": ".stepfilterdto",
     "StepFilterDtoTypedDict": ".stepfilterdto",
     "StepFilterDtoValue": ".stepfilterdto",
@@ -6075,6 +6355,9 @@ _dynamic_imports: dict[str, str] = {
     "StepListResponseDtoTypedDict": ".steplistresponsedto",
     "StepResponseDto": ".stepresponsedto",
     "StepResponseDtoTypedDict": ".stepresponsedto",
+    "StepRunDto": ".steprundto",
+    "StepRunDtoStatus": ".steprundto",
+    "StepRunDtoTypedDict": ".steprundto",
     "StepsOverrides": ".stepsoverrides",
     "StepsOverridesTypedDict": ".stepsoverrides",
     "StepTypeEnum": ".steptypeenum",
@@ -6142,7 +6425,7 @@ _dynamic_imports: dict[str, str] = {
     "SubscribersControllerGetSubscriberNotificationsCountRequestTypedDict": ".subscriberscontroller_getsubscribernotificationscountop",
     "SubscribersControllerGetSubscriberNotificationsCountResponse": ".subscriberscontroller_getsubscribernotificationscountop",
     "SubscribersControllerGetSubscriberNotificationsCountResponseTypedDict": ".subscriberscontroller_getsubscribernotificationscountop",
-    "QueryParamSeverity": ".subscriberscontroller_getsubscribernotificationsop",
+    "SubscribersControllerGetSubscriberNotificationsQueryParamSeverity": ".subscriberscontroller_getsubscribernotificationsop",
     "SubscribersControllerGetSubscriberNotificationsRequest": ".subscriberscontroller_getsubscribernotificationsop",
     "SubscribersControllerGetSubscriberNotificationsRequestTypedDict": ".subscriberscontroller_getsubscribernotificationsop",
     "SubscribersControllerGetSubscriberNotificationsResponse": ".subscriberscontroller_getsubscribernotificationsop",
@@ -6253,6 +6536,8 @@ _dynamic_imports: dict[str, str] = {
     "SubscribersV1ControllerUpdateSubscriberOnlineFlagResponse": ".subscribersv1controller_updatesubscriberonlineflagop",
     "SubscribersV1ControllerUpdateSubscriberOnlineFlagResponseTypedDict": ".subscribersv1controller_updatesubscriberonlineflagop",
     "SubscriberTokenScopeEnum": ".subscribertokenscopeenum",
+    "SubscriberTokensSettingsDto": ".subscribertokenssettingsdto",
+    "SubscriberTokensSettingsDtoTypedDict": ".subscribertokenssettingsdto",
     "SubscriberWorkflowPreferenceDto": ".subscriberworkflowpreferencedto",
     "SubscriberWorkflowPreferenceDtoTypedDict": ".subscriberworkflowpreferencedto",
     "SubscriptionDetailsResponseDto": ".subscriptiondetailsresponsedto",
@@ -6324,7 +6609,7 @@ _dynamic_imports: dict[str, str] = {
     "OrdinalValue": ".timedconfig",
     "TimedConfig": ".timedconfig",
     "TimedConfigTypedDict": ".timedconfig",
-    "WeekDays": ".timedconfig",
+    "TimedConfigWeekDays": ".timedconfig",
     "TimeRangeDto": ".timerangedto",
     "TimeRangeDtoTypedDict": ".timerangedto",
     "TimeUnitEnum": ".timeunitenum",
@@ -6352,8 +6637,8 @@ _dynamic_imports: dict[str, str] = {
     "ToolStepUpsertDtoControlValues": ".toolstepupsertdto",
     "ToolStepUpsertDtoControlValuesTypedDict": ".toolstepupsertdto",
     "ToolStepUpsertDtoTypedDict": ".toolstepupsertdto",
-    "Method": ".toolwebhookendpointdto",
     "ToolWebhookEndpointDto": ".toolwebhookendpointdto",
+    "ToolWebhookEndpointDtoMethod": ".toolwebhookendpointdto",
     "ToolWebhookEndpointDtoTypedDict": ".toolwebhookendpointdto",
     "TopicDto": ".topicdto",
     "TopicDtoTypedDict": ".topicdto",
@@ -6415,6 +6700,18 @@ _dynamic_imports: dict[str, str] = {
     "TopicsV1ControllerGetTopicSubscriberRequestTypedDict": ".topicsv1controller_gettopicsubscriberop",
     "TopicsV1ControllerGetTopicSubscriberResponse": ".topicsv1controller_gettopicsubscriberop",
     "TopicsV1ControllerGetTopicSubscriberResponseTypedDict": ".topicsv1controller_gettopicsubscriberop",
+    "ExternalSubscriberID": ".traceresponsedto",
+    "ExternalSubscriberIDTypedDict": ".traceresponsedto",
+    "Message": ".traceresponsedto",
+    "MessageTypedDict": ".traceresponsedto",
+    "RawData": ".traceresponsedto",
+    "RawDataTypedDict": ".traceresponsedto",
+    "SubscriberID": ".traceresponsedto",
+    "SubscriberIDTypedDict": ".traceresponsedto",
+    "TraceResponseDto": ".traceresponsedto",
+    "TraceResponseDtoTypedDict": ".traceresponsedto",
+    "UserID": ".traceresponsedto",
+    "UserIDTypedDict": ".traceresponsedto",
     "TranslationControllerCreateTranslationEndpointRequest": ".translationcontroller_createtranslationendpointop",
     "TranslationControllerCreateTranslationEndpointRequestTypedDict": ".translationcontroller_createtranslationendpointop",
     "TranslationControllerDeleteTranslationEndpointPathParamResourceType": ".translationcontroller_deletetranslationendpointop",
@@ -6658,6 +6955,9 @@ _dynamic_imports: dict[str, str] = {
     "WorkflowResponseDtoUpdatedBy": ".workflowresponsedto",
     "WorkflowResponseDtoUpdatedByTypedDict": ".workflowresponsedto",
     "WorkflowResponseDtoSortField": ".workflowresponsedtosortfield",
+    "WorkflowRunStepsDetailsDto": ".workflowrunstepsdetailsdto",
+    "WorkflowRunStepsDetailsDtoStatus": ".workflowrunstepsdetailsdto",
+    "WorkflowRunStepsDetailsDtoTypedDict": ".workflowrunstepsdetailsdto",
     "WorkflowStatusEnum": ".workflowstatusenum",
     "WorkspaceDto": ".workspacedto",
     "WorkspaceDtoTypedDict": ".workspacedto",

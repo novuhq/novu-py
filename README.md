@@ -560,6 +560,16 @@ asyncio.run(main())
 
 * [track](docs/sdks/activity/README.md#track) - Track provider activity and engagement events
 
+#### [Activity.Requests](docs/sdks/requests/README.md)
+
+* [list](docs/sdks/requests/README.md#list) - List activity requests
+* [retrieve](docs/sdks/requests/README.md#retrieve) - Retrieve activity request
+
+#### [Activity.WorkflowRuns](docs/sdks/workflowruns/README.md)
+
+* [list](docs/sdks/workflowruns/README.md#list) - List workflow runs
+* [retrieve](docs/sdks/workflowruns/README.md#retrieve) - Retrieve workflow run
+
 ### [Agents](docs/sdks/agents/README.md)
 
 * [create](docs/sdks/agents/README.md#create) - Create an agent
@@ -576,6 +586,7 @@ asyncio.run(main())
 * [list](docs/sdks/novuintegrations/README.md#list) - List agent integrations
 * [update](docs/sdks/novuintegrations/README.md#update) - Update an agent integration
 * [delete](docs/sdks/novuintegrations/README.md#delete) - Delete an agent integration
+* [call_platform_api](docs/sdks/novuintegrations/README.md#call_platform_api) - Call the platform's API through an agent integration
 
 ### [ChannelConnections](docs/sdks/channelconnections/README.md)
 
@@ -736,7 +747,7 @@ asyncio.run(main())
 
 #### [Subscribers.Tokens](docs/sdks/tokens/README.md)
 
-* [create](docs/sdks/tokens/README.md#create) - Create a subscriber login token
+* [create](docs/sdks/tokens/README.md#create) - Create a subscriber token
 
 #### [Subscribers.Topics](docs/sdks/novutopics/README.md)
 
@@ -987,9 +998,9 @@ with Novu(
 
 
 **Inherit from [`NovuError`](./src/novu_py/models/novuerror.py)**:
-* [`PayloadValidationExceptionDto`](./src/novu_py/models/payloadvalidationexceptiondto.py): Status code `400`. Applicable to 3 of 150 methods.*
-* [`SubscriberResponseDtoError`](./src/novu_py/models/subscriberresponsedtoerror.py): Created. Status code `409`. Applicable to 1 of 150 methods.*
-* [`TopicResponseDtoError`](./src/novu_py/models/topicresponsedtoerror.py): OK. Status code `409`. Applicable to 1 of 150 methods.*
+* [`PayloadValidationExceptionDto`](./src/novu_py/models/payloadvalidationexceptiondto.py): Status code `400`. Applicable to 3 of 155 methods.*
+* [`SubscriberResponseDtoError`](./src/novu_py/models/subscriberresponsedtoerror.py): Created. Status code `409`. Applicable to 1 of 155 methods.*
+* [`TopicResponseDtoError`](./src/novu_py/models/topicresponsedtoerror.py): OK. Status code `409`. Applicable to 1 of 155 methods.*
 * [`ResponseValidationError`](./src/novu_py/models/responsevalidationerror.py): Type mismatch between the response data and the expected Pydantic model. Provides access to the Pydantic validation error via the `cause` attribute.
 
 </details>

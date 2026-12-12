@@ -2321,7 +2321,6 @@ class Integrations(BaseSDK):
         r"""Generate OAuth URL for a workspace/tenant connection
 
         Generate an OAuth URL that creates a workspace or tenant-level channel connection (Slack workspace install, MS Teams admin consent, or Webex integration authorization).
-
         The generated URL expires after 5 minutes.
 
         :param generate_connect_oauth_url_request_dto:
@@ -2459,7 +2458,6 @@ class Integrations(BaseSDK):
         r"""Generate OAuth URL for a workspace/tenant connection
 
         Generate an OAuth URL that creates a workspace or tenant-level channel connection (Slack workspace install, MS Teams admin consent, or Webex integration authorization).
-
         The generated URL expires after 5 minutes.
 
         :param generate_connect_oauth_url_request_dto:
@@ -2867,7 +2865,6 @@ class Integrations(BaseSDK):
         r"""Generate OAuth URL to link a subscriber user identity
 
         Generate an OAuth URL that links a specific subscriber to their chat identity (Slack user ID, MS Teams user OID, or Webex person).
-
         The generated URL expires after 5 minutes.
 
         :param generate_link_user_oauth_url_request_dto:
@@ -3005,7 +3002,6 @@ class Integrations(BaseSDK):
         r"""Generate OAuth URL to link a subscriber user identity
 
         Generate an OAuth URL that links a specific subscriber to their chat identity (Slack user ID, MS Teams user OID, or Webex person).
-
         The generated URL expires after 5 minutes.
 
         :param generate_link_user_oauth_url_request_dto:
