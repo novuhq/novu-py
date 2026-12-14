@@ -2,6 +2,10 @@
 
 from __future__ import annotations
 from .apikeydto import APIKeyDto, APIKeyDtoTypedDict
+from .subscribertokenssettingsdto import (
+    SubscriberTokensSettingsDto,
+    SubscriberTokensSettingsDtoTypedDict,
+)
 from enum import Enum
 from novu_py.types import (
     BaseModel,
@@ -43,6 +47,8 @@ class EnvironmentResponseDtoTypedDict(TypedDict):
     r"""Parent environment ID"""
     slug: NotRequired[str]
     r"""URL-friendly slug for the environment"""
+    subscriber_tokens: NotRequired[SubscriberTokensSettingsDtoTypedDict]
+    r"""Present while the environment requires signed subscriber tokens"""
 
 
 class EnvironmentResponseDto(BaseModel):
@@ -72,12 +78,19 @@ class EnvironmentResponseDto(BaseModel):
     slug: Optional[str] = None
     r"""URL-friendly slug for the environment"""
 
+    subscriber_tokens: Annotated[
+        Optional[SubscriberTokensSettingsDto], pydantic.Field(alias="subscriberTokens")
+    ] = None
+    r"""Present while the environment requires signed subscriber tokens"""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["type", "apiKeys", "_parentId", "slug"])
+        optional_fields = set(
+            ["type", "apiKeys", "_parentId", "slug", "subscriberTokens"]
+        )
         nullable_fields = set(["type"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()

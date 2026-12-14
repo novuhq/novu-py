@@ -5,6 +5,10 @@ from .agentintegrationresponseintegrationdto import (
     AgentIntegrationResponseIntegrationDto,
     AgentIntegrationResponseIntegrationDtoTypedDict,
 )
+from .agentintegrationresponseplatformeventsdto import (
+    AgentIntegrationResponsePlatformEventsDto,
+    AgentIntegrationResponsePlatformEventsDtoTypedDict,
+)
 from novu_py.types import (
     BaseModel,
     Nullable,
@@ -40,6 +44,8 @@ class AgentIntegrationResponseDtoTypedDict(TypedDict):
     updated_at: str
     connected_at: NotRequired[Nullable[ConnectedAtTypedDict]]
     r"""Set when the agent–integration link received its first inbound webhook delivery."""
+    platform_events: NotRequired[AgentIntegrationResponsePlatformEventsDtoTypedDict]
+    r"""Platform events forwarded to the agent bridge. Absent when none are configured."""
     exceeds_plan_limit: NotRequired[bool]
     r"""Cloud only. `true` when this channel type (provider) falls outside the organization plan active-channel limit (by connection order). Active channels are counted per channel type, so multiple integrations of the same provider (e.g. several Slack workspaces) count as a single active channel. Over-limit channels keep their configuration but the agent will not respond on them until the plan is upgraded or older channel types are disconnected."""
     has_channel_endpoints: NotRequired[bool]
@@ -67,6 +73,12 @@ class AgentIntegrationResponseDto(BaseModel):
     ] = UNSET
     r"""Set when the agent–integration link received its first inbound webhook delivery."""
 
+    platform_events: Annotated[
+        Optional[AgentIntegrationResponsePlatformEventsDto],
+        pydantic.Field(alias="platformEvents"),
+    ] = None
+    r"""Platform events forwarded to the agent bridge. Absent when none are configured."""
+
     exceeds_plan_limit: Annotated[
         Optional[bool], pydantic.Field(alias="exceedsPlanLimit")
     ] = None
@@ -83,7 +95,7 @@ class AgentIntegrationResponseDto(BaseModel):
 
     def serialize_model(self, handler):
         optional_fields = set(
-            ["connectedAt", "exceedsPlanLimit", "hasChannelEndpoints"]
+            ["connectedAt", "platformEvents", "exceedsPlanLimit", "hasChannelEndpoints"]
         )
         nullable_fields = set(["connectedAt"])
         exclude_none = current_exclude_none()
