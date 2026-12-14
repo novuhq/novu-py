@@ -6,6 +6,7 @@ from novu_py.types import (
     BaseModel,
     Nullable,
     OptionalNullable,
+    UNSET,
     UNSET_SENTINEL,
     current_exclude_none,
     serialize_with_info,
@@ -41,9 +42,11 @@ class AgentBehaviorDtoTypedDict(TypedDict):
     subscriber_access: NotRequired[SubscriberAccess]
     r"""Controls whether the agent accepts inbound messages from senders not yet linked to a subscriber, across all channels. \"open\" on managed agents auto-creates a lightweight subscriber so the agent can reply; on custom-code / self-hosted agents, the turn is forwarded to the bridge with a null subscriber. \"restricted\" rejects unknown senders with a managed denial reply (any runtime). \"rule\" requires a known subscriber and accessRule must evaluate truthy for every message, edit, delete, click and reaction; unknown senders, an invalid rule and an evaluation error are refused; a missing field evaluates as JSON Logic says. Optional on update (partial PATCH). Persisted agents always have a value — managed create defaults to \"open\"; self-hosted create defaults to \"restricted\"."""
     access_rule: NotRequired[Dict[str, Any]]
-    r"""JSON Logic rule evaluated over subscriber.* and context.* when subscriberAccess is \"rule\". Present only when subscriberAccess is \"rule\". A missing field evaluates as JSON Logic says, so `null` is less than any positive number. \"==\" and \"!=\" compare strictly, without type coercion. At most 16 KB, with objects and arrays nested at most 32 levels deep."""
+    r"""JSON Logic rule evaluated over subscriber.*, context.* and channel.platform when subscriberAccess is \"rule\". channel.platform is the platform the message arrives on: slack, whatsapp, teams, email, telegram, sendblue, photon_imessage, web_chat. Present only when subscriberAccess is \"rule\". A missing field evaluates as JSON Logic says, so `null` is less than any positive number. \"==\" and \"!=\" compare strictly, without type coercion. At most 16 KB, with objects and arrays nested at most 32 levels deep."""
     reply_policy: NotRequired[ReplyPolicy]
     r"""How the agent replies in shared rooms. \"mention_only\" requires an @mention in every shared room. \"auto_reply\" replies to unmentioned follow-ups in a nested Slack or Teams thread after the agent has joined. \"smart\" behaves like auto_reply while one person is talking to the agent in a thread, then requires an @mention there once someone else or another agent joins, or the incumbent @mentions another teammate. Create persists \"smart\". An omitted field on existing agents still means \"auto_reply\". DMs always reply without a mention. Optional on update (partial PATCH)."""
+    welcome_message: NotRequired[Nullable[str]]
+    r"""Message sent the first time someone opens the agent on a channel that reports it (today: the Slack Messages tab, which Slack Marketplace review requires to respond). Markdown. Omit to keep the current value. Unset (or set to an empty string to go back to it) sends a default built from the agent name. Set to null to turn it off."""
 
 
 class AgentBehaviorDto(BaseModel):
@@ -65,12 +68,17 @@ class AgentBehaviorDto(BaseModel):
     access_rule: Annotated[
         Optional[Dict[str, Any]], pydantic.Field(alias="accessRule")
     ] = None
-    r"""JSON Logic rule evaluated over subscriber.* and context.* when subscriberAccess is \"rule\". Present only when subscriberAccess is \"rule\". A missing field evaluates as JSON Logic says, so `null` is less than any positive number. \"==\" and \"!=\" compare strictly, without type coercion. At most 16 KB, with objects and arrays nested at most 32 levels deep."""
+    r"""JSON Logic rule evaluated over subscriber.*, context.* and channel.platform when subscriberAccess is \"rule\". channel.platform is the platform the message arrives on: slack, whatsapp, teams, email, telegram, sendblue, photon_imessage, web_chat. Present only when subscriberAccess is \"rule\". A missing field evaluates as JSON Logic says, so `null` is less than any positive number. \"==\" and \"!=\" compare strictly, without type coercion. At most 16 KB, with objects and arrays nested at most 32 levels deep."""
 
     reply_policy: Annotated[
         Optional[ReplyPolicy], pydantic.Field(alias="replyPolicy")
     ] = ReplyPolicy.AUTO_REPLY
     r"""How the agent replies in shared rooms. \"mention_only\" requires an @mention in every shared room. \"auto_reply\" replies to unmentioned follow-ups in a nested Slack or Teams thread after the agent has joined. \"smart\" behaves like auto_reply while one person is talking to the agent in a thread, then requires an @mention there once someone else or another agent joins, or the incumbent @mentions another teammate. Create persists \"smart\". An omitted field on existing agents still means \"auto_reply\". DMs always reply without a mention. Optional on update (partial PATCH)."""
+
+    welcome_message: Annotated[
+        OptionalNullable[str], pydantic.Field(alias="welcomeMessage")
+    ] = UNSET
+    r"""Message sent the first time someone opens the agent on a channel that reports it (today: the Slack Messages tab, which Slack Marketplace review requires to respond). Markdown. Omit to keep the current value. Unset (or set to an empty string to go back to it) sends a default built from the agent name. Set to null to turn it off."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
@@ -84,9 +92,10 @@ class AgentBehaviorDto(BaseModel):
                 "subscriberAccess",
                 "accessRule",
                 "replyPolicy",
+                "welcomeMessage",
             ]
         )
-        nullable_fields = set(["reactionOnResolved"])
+        nullable_fields = set(["reactionOnResolved", "welcomeMessage"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)

@@ -31,7 +31,7 @@ class ChannelConnectionsControllerListChannelConnectionsQueryParamOrderDirection
 
 
 class QueryParamConnectionMode(str, Enum):
-    r"""Scope results relative to the subscriber. `subscriber` returns only the subscriber-owned connections, `shared` returns only shared (workspace-level) connections. Omit to return both."""
+    r"""Filter by connection owner. `subscriber` returns only subscriber-owned connections (only that subscriber's when `subscriberId` is set). `shared` returns only shared (workspace-level) connections. When omitted, returns all connections, or only the subscriber's own when `subscriberId` is set."""
 
     SUBSCRIBER = "subscriber"
     SHARED = "shared"
@@ -66,7 +66,7 @@ class ChannelConnectionsControllerListChannelConnectionsRequestTypedDict(TypedDi
     subscriber_id: NotRequired[str]
     r"""The subscriber ID to filter results by"""
     connection_mode: NotRequired[QueryParamConnectionMode]
-    r"""Scope results relative to the subscriber. `subscriber` returns only the subscriber-owned connections, `shared` returns only shared (workspace-level) connections. Omit to return both."""
+    r"""Filter by connection owner. `subscriber` returns only subscriber-owned connections (only that subscriber's when `subscriberId` is set). `shared` returns only shared (workspace-level) connections. When omitted, returns all connections, or only the subscriber's own when `subscriberId` is set."""
     channel: NotRequired[QueryParamChannel]
     r"""Filter by channel type (email, sms, push, chat, etc.)."""
     provider_id: NotRequired[ProvidersIDEnum]
@@ -133,7 +133,7 @@ class ChannelConnectionsControllerListChannelConnectionsRequest(BaseModel):
         pydantic.Field(alias="connectionMode"),
         FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
     ] = None
-    r"""Scope results relative to the subscriber. `subscriber` returns only the subscriber-owned connections, `shared` returns only shared (workspace-level) connections. Omit to return both."""
+    r"""Filter by connection owner. `subscriber` returns only subscriber-owned connections (only that subscriber's when `subscriberId` is set). `shared` returns only shared (workspace-level) connections. When omitted, returns all connections, or only the subscriber's own when `subscriberId` is set."""
 
     channel: Annotated[
         Optional[QueryParamChannel],

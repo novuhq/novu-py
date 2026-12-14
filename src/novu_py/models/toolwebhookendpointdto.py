@@ -14,7 +14,7 @@ from typing import Dict, Optional
 from typing_extensions import NotRequired, TypedDict
 
 
-class Method(str, Enum):
+class ToolWebhookEndpointDtoMethod(str, Enum):
     r"""Optional HTTP method override for this webhook. Defaults to the integration-level method."""
 
     POST = "POST"
@@ -27,7 +27,7 @@ class ToolWebhookEndpointDtoTypedDict(TypedDict):
     r"""Destination webhook URL (often a per-subscriber capability URL). Encrypted at rest on the channel endpoint (`endpoint` field)."""
     headers: NotRequired[Dict[str, str]]
     r"""Optional headers (e.g. auth tokens) sent with every request to this webhook. Header values are encrypted at rest on the channel endpoint (`endpoint` field)."""
-    method: NotRequired[Method]
+    method: NotRequired[ToolWebhookEndpointDtoMethod]
     r"""Optional HTTP method override for this webhook. Defaults to the integration-level method."""
 
 
@@ -38,7 +38,7 @@ class ToolWebhookEndpointDto(BaseModel):
     headers: Optional[Dict[str, str]] = None
     r"""Optional headers (e.g. auth tokens) sent with every request to this webhook. Header values are encrypted at rest on the channel endpoint (`endpoint` field)."""
 
-    method: Optional[Method] = None
+    method: Optional[ToolWebhookEndpointDtoMethod] = None
     r"""Optional HTTP method override for this webhook. Defaults to the integration-level method."""
 
     @model_serializer(mode="wrap")

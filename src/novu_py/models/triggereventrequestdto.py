@@ -203,14 +203,12 @@ ActorTypedDict = TypeAliasType(
     "ActorTypedDict", Union[SubscriberPayloadDtoTypedDict, str]
 )
 r"""It is used to display the Avatar of the provided actor's subscriber id or actor object.
-
 If a new actor object is provided, we will create a new subscriber in our system
 """
 
 
 Actor = TypeAliasType("Actor", Union[SubscriberPayloadDto, str])
 r"""It is used to display the Avatar of the provided actor's subscriber id or actor object.
-
 If a new actor object is provided, we will create a new subscriber in our system
 """
 
@@ -302,7 +300,6 @@ class TriggerEventRequestDtoTypedDict(TypedDict):
     """
     actor: NotRequired[ActorTypedDict]
     r"""It is used to display the Avatar of the provided actor's subscriber id or actor object.
-
     If a new actor object is provided, we will create a new subscriber in our system
     """
     tenant: NotRequired[TenantTypedDict]
@@ -343,7 +340,6 @@ class TriggerEventRequestDto(BaseModel):
 
     actor: Optional[Actor] = None
     r"""It is used to display the Avatar of the provided actor's subscriber id or actor object.
-
     If a new actor object is provided, we will create a new subscriber in our system
     """
 

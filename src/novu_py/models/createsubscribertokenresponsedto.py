@@ -9,14 +9,14 @@ from typing_extensions import Annotated, TypedDict
 
 class CreateSubscriberTokenResponseDtoTypedDict(TypedDict):
     token: str
-    r"""Novu-signed login token for the subscriber. Exchange it in the browser for an Inbox session."""
+    r"""Novu-signed token for the subscriber. Exchange a login token in the browser for an Inbox session; send a topic grant with the subscribe request for its topic."""
     expires_at: datetime
     r"""When the token expires, in ISO 8601."""
 
 
 class CreateSubscriberTokenResponseDto(BaseModel):
     token: str
-    r"""Novu-signed login token for the subscriber. Exchange it in the browser for an Inbox session."""
+    r"""Novu-signed token for the subscriber. Exchange a login token in the browser for an Inbox session; send a topic grant with the subscribe request for its topic."""
 
     expires_at: Annotated[datetime, pydantic.Field(alias="expiresAt")]
     r"""When the token expires, in ISO 8601."""
