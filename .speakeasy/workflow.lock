@@ -1,9 +1,9 @@
-speakeasyVersion: 1.814.3
+speakeasyVersion: 1.814.7
 sources:
     novu-OAS:
         sourceNamespace: novu-oas
-        sourceRevisionDigest: sha256:b7686a382fe7195089d0e5cb37a83900682ac13ad90f16faef66efc6234156d4
-        sourceBlobDigest: sha256:493a8e659730897851a5fcd307957f126bed800606f272799214147d4edb9257
+        sourceRevisionDigest: sha256:2866d73c41748b47434adbd39ebf48638ba2dd32edd82d2fe0f9a78fae38c57c
+        sourceBlobDigest: sha256:cff9c0fead0a44b48a258b6e68d5041dba00f104846226cc2236d6b1c7c52063
         tags:
             - latest
             - 3.21.0
@@ -11,10 +11,10 @@ targets:
     novu:
         source: novu-OAS
         sourceNamespace: novu-oas
-        sourceRevisionDigest: sha256:b7686a382fe7195089d0e5cb37a83900682ac13ad90f16faef66efc6234156d4
-        sourceBlobDigest: sha256:493a8e659730897851a5fcd307957f126bed800606f272799214147d4edb9257
+        sourceRevisionDigest: sha256:2866d73c41748b47434adbd39ebf48638ba2dd32edd82d2fe0f9a78fae38c57c
+        sourceBlobDigest: sha256:cff9c0fead0a44b48a258b6e68d5041dba00f104846226cc2236d6b1c7c52063
         codeSamplesNamespace: novu-oas-python-code-samples
-        codeSamplesRevisionDigest: sha256:6a169f8a9491b351cbf4508a38030a045fae7247e6d2e9aff5f36d3823760f11
+        codeSamplesRevisionDigest: sha256:da0c2c252abe8391b8effec37d659b07614d2759d8f5612a15473413bc5e8dc5
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: latest

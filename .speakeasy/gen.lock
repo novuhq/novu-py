@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: f83d894c-c934-499f-8a8d-e128395ae8ff
 management:
-  docChecksum: 338f1842ad16695d20e0f636752cbc94
+  docChecksum: 6c90704bfc7b8308b3f97825499cadd6
   docVersion: 3.21.0
-  speakeasyVersion: 1.814.3
-  generationVersion: 2.973.1
-  releaseVersion: 3.22.0
-  configChecksum: 17bb9f797b024a3c11502dd26cf5f6c9
+  speakeasyVersion: 1.814.7
+  generationVersion: 2.973.8
+  releaseVersion: 3.22.1
+  configChecksum: 90c5a81b0a56a9c89193f16d325b3663
   repoURL: https://github.com/novuhq/novu-py.git
   installationURL: https://github.com/novuhq/novu-py.git
   published: true
 persistentEdits:
-  generation_id: 49914f95-c0f6-4fd4-a15c-ed7e560b6150
-  pristine_commit_hash: 80c9599c01bc71956f2d1f7e2a00b8dfe85b8d34
-  pristine_tree_hash: bcde404f3ced3bd405b7431234397d0424a4431b
+  generation_id: dd67ebd5-999c-41a8-93d1-410451b2d930
+  pristine_commit_hash: af49f36b6e5dda0f404ad485f5e7c7d0697c26dc
+  pristine_tree_hash: 5cb20b0d162857b51fc31501aca75fcc7fc2fde9
 features:
   python:
     additionalDependencies: 1.1.0
@@ -357,8 +357,8 @@ trackedFiles:
     pristine_git_object: 87444e119a30a8b4baffd2e6a0b03fa9280a5dd7
   docs/models/authmethod.md:
     id: f8f6a8d30e5d
-    last_write_checksum: sha1:389785dccb46855e7839950ccb4403750b5e5736
-    pristine_git_object: bd91aca17dd6d499ff08d33369d83b9b733fdd4d
+    last_write_checksum: sha1:749bc969993a710ef748ddc3b1942d05389d3200
+    pristine_git_object: a058c9f36870de60c04ed8d31e2a4e3ecb9a44dd
   docs/models/autoconfigureintegrationresponsedto.md:
     id: 2d9a9eea6a37
     last_write_checksum: sha1:31385a36265be4dbe2b25736a796d46a2ac6fae7
@@ -1017,8 +1017,8 @@ trackedFiles:
     pristine_git_object: 4a7ae3688b965ad6d26ac21dd67d41ddd858dc81
   docs/models/credentialsdto.md:
     id: 19f358ae6c7e
-    last_write_checksum: sha1:e251a24b550fe431e968292f5b78f5078cfffc9f
-    pristine_git_object: 9c55fb74dadd72fce4e1cac23a694a2bd24d64bf
+    last_write_checksum: sha1:af2926594d7e6536890d710437ff08a945e498e8
+    pristine_git_object: fc415f2c7aaec8eda6f653b65f859974742a0f40
   docs/models/criticality.md:
     id: d2650f6cbd02
     last_write_checksum: sha1:7f9978498aa0a42eb83c085ac8c35e2cb80194b2
@@ -2145,8 +2145,8 @@ trackedFiles:
     pristine_git_object: f2bfe103009f2684788f6fd351f31d45e99080dc
   docs/models/integrationresponsedto.md:
     id: aa9c66484b74
-    last_write_checksum: sha1:8544f7e71a477ab70b7a7e549660c9e9d260e891
-    pristine_git_object: 2dd1d0c263987dac4cbb6aa05393e24b379363f0
+    last_write_checksum: sha1:5e7bce58e3ee378985ec14de8e08befee23d77a4
+    pristine_git_object: 408f0e248c7534f0fac594ca2e6335cea546cd7e
   docs/models/integrationresponsedtochannel.md:
     id: d4d333f104a1
     last_write_checksum: sha1:22774546d6a447385655d3317ebd2065253a7f6c
@@ -2259,6 +2259,10 @@ trackedFiles:
     id: cf3010113697
     last_write_checksum: sha1:f1eaacb1fd59184285ccc5a8d82a5bfff8bc8cff
     pristine_git_object: 888620d94889aee3d8b5ce665aa186665bd65f91
+  docs/models/integrationverificationerrordto.md:
+    id: bcd02928d016
+    last_write_checksum: sha1:3b7ec79270485abc635c1a168d100161698251bb
+    pristine_git_object: 0573e2d28889c3c2a004a5a49f321db79245d09a
   docs/models/issueintegrationmobilelinkrequestdto.md:
     id: fb63b5d53092
     last_write_checksum: sha1:f2fe8b7413001b1eaad2f2fb0071874c6195c2ef
@@ -2707,10 +2711,14 @@ trackedFiles:
     id: 91906ca638ba
     last_write_checksum: sha1:f3c9a1b459040a9a262e697d21cbc881000afe3f
     pristine_git_object: 4c1a419a353ba266acf49c70ef1990e70b6fca86
+  docs/models/notificationscontrollerlistnotificationsqueryparamseverity.md:
+    id: c40951328a99
+    last_write_checksum: sha1:4077cc80093fbfc53565a7e9580381340dcf48ff
+    pristine_git_object: 0eebae7489f5313b206296494818c38d436af4f8
   docs/models/notificationscontrollerlistnotificationsrequest.md:
     id: 47f1bac7df35
-    last_write_checksum: sha1:161d4deae2e7a41f616da9b30a67621a739534e5
-    pristine_git_object: 2a2a2da2a161267ca6615de8de8c6178db727a6e
+    last_write_checksum: sha1:09f7eec4a9a0fcb365e8f40bf07ebc5bdc4695a9
+    pristine_git_object: 498a27433e2f1316282217694a7e126cf1b13eb6
   docs/models/notificationscontrollerlistnotificationsresponse.md:
     id: 281737d468c2
     last_write_checksum: sha1:b501712495088756246cf45176fe700469de085f
@@ -4749,8 +4757,8 @@ trackedFiles:
     pristine_git_object: a4f8838c25fc130fbd6fa9de10ba76ff810e4bc9
   pyproject.toml:
     id: 5d07e7d72637
-    last_write_checksum: sha1:6200f81654f0e193c2140cef43bb31c2302bc3ad
-    pristine_git_object: fab368442ba4bf5b3aeb1ba38c0d6b5f363ae37a
+    last_write_checksum: sha1:967738c2663f0a97296cf74a142e7cb072ed1e74
+    pristine_git_object: a8d557d592cf7098a2b6279a4b9e02ce4c98289f
   scripts/prepare_readme.py:
     id: e0c5957a6035
     last_write_checksum: sha1:77610d735cce1bc0f71f13a746bf06e463e2ce47
@@ -4777,8 +4785,8 @@ trackedFiles:
     pristine_git_object: 54566a5e6f683416d9842114ac9d5be5b6d2bc7c
   src/novu_py/_version.py:
     id: 8e69485642eb
-    last_write_checksum: sha1:3a28f654c13d51125a47f8a69e0b5c8465d76ab6
-    pristine_git_object: b48bce236fa9c18ae0530ea2fe064b389079cd11
+    last_write_checksum: sha1:376861de693e01959ef802802e5c00e21468a6de
+    pristine_git_object: 368424d9c3d7a511dd0bde302698a546460c4b93
   src/novu_py/activity.py:
     id: 7d001a1721a3
     last_write_checksum: sha1:9bab4bd31eeeee4ecd530f1a9eb929208c1d95b4
@@ -4849,8 +4857,8 @@ trackedFiles:
     pristine_git_object: 1e3088598e022f08885cf6ffb74cc4186e5f53a9
   src/novu_py/models/__init__.py:
     id: 08e336e51536
-    last_write_checksum: sha1:6733fa2c9220a196affdba80752f34cade8d3ba5
-    pristine_git_object: ec4132f6839f8e244fa638dfed04f50f9342a569
+    last_write_checksum: sha1:67fba4943a4fd42aa6bccc5db2628c8155f9f502
+    pristine_git_object: 214a4e68fc6ebece47ca1afea95b99d87c5f26ec
   src/novu_py/models/actiondto.py:
     id: 1d3499193d8c
     last_write_checksum: sha1:ce7668acdd19350008ad2a9665090d34feb59e54
@@ -5325,8 +5333,8 @@ trackedFiles:
     pristine_git_object: 42d840e39164a9ef6b30dd76eec92e4fbffb2d35
   src/novu_py/models/credentialsdto.py:
     id: c3c08bd9afea
-    last_write_checksum: sha1:224c235477b5362d59044eb5abb9442de3ebc492
-    pristine_git_object: aea51bce12c55d91b2b738f83c8fe8a64dabd3f0
+    last_write_checksum: sha1:c1861ac5e07cebfbc4ca27c78ae4ac86219833ca
+    pristine_git_object: 4808f926fd9b0f94dab4f67f533f74fb7303822b
   src/novu_py/models/customcontroldto.py:
     id: ef9e44bf6c23
     last_write_checksum: sha1:f52f02585b2ce381d328125e59c0df514cac93c4
@@ -5925,8 +5933,8 @@ trackedFiles:
     pristine_git_object: 35313bea34c3b5aed0923a894e0335a82b7bb0f2
   src/novu_py/models/integrationresponsedto.py:
     id: 67cc4414e8c9
-    last_write_checksum: sha1:bbbbf0b8873ad6c811eade7480965d223633d797
-    pristine_git_object: 8b1290919a2f22728a3890cd637f5ef2ddc8fa57
+    last_write_checksum: sha1:ba5a1a96b312818449b37f618540d88148f72419
+    pristine_git_object: 3d0c2218c62ffae1a9c21514f7415fb8d936b39a
   src/novu_py/models/integrationscontroller_autoconfigureintegrationop.py:
     id: 91687c7e2d5d
     last_write_checksum: sha1:b802d43a5d279fc44846e7262ec56b66f246860c
@@ -5979,6 +5987,10 @@ trackedFiles:
     id: 4ac646853533
     last_write_checksum: sha1:61ff6440576a43664079e3805ed4e49dfdb82e62
     pristine_git_object: f09d8afeb2bb45e588d348557beca5066125cd8e
+  src/novu_py/models/integrationverificationerrordto.py:
+    id: 1b0c877da666
+    last_write_checksum: sha1:d1fbece2ddc10ae5dbbca81fbe8349b869e25764
+    pristine_git_object: 3d6764b98cfb6aa1f46137cb2dad7aa6e98785d8
   src/novu_py/models/issueintegrationmobilelinkrequestdto.py:
     id: 9b9359157fe6
     last_write_checksum: sha1:0a987c62ddccdc9e50e31120e1638fc4ca1a7b4e
@@ -6237,8 +6249,8 @@ trackedFiles:
     pristine_git_object: a9ad3fb6d523204373cfd3d0fcb7af8bca789be6
   src/novu_py/models/notificationscontroller_listnotificationsop.py:
     id: 77df11e75208
-    last_write_checksum: sha1:0a5285460ea4f5867af6d11b6733e0f008641fba
-    pristine_git_object: 82a3fca497e0010a7bc8fb0639ec6020d94e8561
+    last_write_checksum: sha1:311272aa58617abeef36ed7aba07e341d0f3443a
+    pristine_git_object: 8bc3be4dc7a780a2b737ec32e60922a93ab65700
   src/novu_py/models/notificationstepdata.py:
     id: 7b9c38216689
     last_write_checksum: sha1:3685f8a33ea2a17ef3c47b52ecabfebf96cd65cd
@@ -10218,7 +10230,7 @@ examples:
           application/json: {"statusCode": 404, "timestamp": "2024-12-12T13:00:00Z", "path": "/api/v1/resource", "message": "xx xx xx ", "ctx": {"workflowId": "some_wf_id", "stepId": "some_wf_id"}, "errorId": "abc123"}
 examplesVersion: 1.0.2
 generatedTests: {}
-releaseNotes: "## Python SDK Changes:\n* `novu.activity.requests.list()`: **Added**\n* `novu.activity.requests.retrieve()`: **Added**\n* `novu.activity.workflow_runs.list()`: **Added**\n* `novu.activity.workflow_runs.retrieve()`: **Added**\n* `novu.agents.integrations.call_platform_api()`: **Added**\n* `novu.environments.create()`:  `response.subscriber_tokens` **Added**\n* `novu.environments.list()`:  `response.[].subscriber_tokens` **Added**\n* `novu.environments.update()`:  `response.subscriber_tokens` **Added**\n* `novu.subscribers.tokens.create()`:  `request.create_subscriber_token_request_dto` **Changed**\n* `novu.agents.create()`:  `response.behavior.welcome_message` **Added**\n* `novu.agents.list()`:  `response.data[].behavior.welcome_message` **Added**\n* `novu.agents.retrieve()`:  `response.behavior.welcome_message` **Added**\n* `novu.agents.update()`: \n  *  `request.update_agent_request_dto.behavior.welcome_message` **Added**\n  *  `response.behavior.welcome_message` **Added**\n* `novu.agents.update_bridge()`:  `response.behavior.welcome_message` **Added**\n* `novu.agents.integrations.create()`:  `response.platform_events` **Added**\n* `novu.agents.integrations.list()`:  `response.data[].platform_events` **Added**\n* `novu.agents.integrations.update()`: \n  *  `request.update_agent_integration_request_dto` **Changed**\n  *  `response.platform_events` **Added**\n* `novu.integrations.integrations_controller_auto_configure_integration()`:  `response.webhook_url` **Added**\n"
+releaseNotes: "## Python SDK Changes:\n* `novu.integrations.list()`:  `response.[]` **Changed** (Breaking ⚠️)\n* `novu.integrations.create()`: \n  *  `request.create_integration_request_dto.credentials.auth_method.enum(smtp)` **Added**\n  *  `response` **Changed** (Breaking ⚠️)\n* `novu.integrations.update()`: \n  *  `request.update_integration_request_dto.credentials.auth_method.enum(smtp)` **Added**\n  *  `response` **Changed** (Breaking ⚠️)\n* `novu.integrations.delete()`:  `response.[]` **Changed** (Breaking ⚠️)\n* `novu.integrations.set_as_primary()`:  `response` **Changed** (Breaking ⚠️)\n* `novu.integrations.list_active()`:  `response.[]` **Changed** (Breaking ⚠️)\n* `novu.notifications.list()`: \n  *  `request.severity` **Changed** (Breaking ⚠️)\n"
 generatedFiles:
   - .devcontainer/README.md
   - .devcontainer/devcontainer.json
