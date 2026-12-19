@@ -3,6 +3,7 @@
 from __future__ import annotations
 from .activitiesresponsedto import ActivitiesResponseDto, ActivitiesResponseDtoTypedDict
 from .channeltypeenum import ChannelTypeEnum
+from enum import Enum
 from novu_py.types import (
     BaseModel,
     UNSET_SENTINEL,
@@ -17,6 +18,13 @@ from typing import Dict, List, Optional
 from typing_extensions import Annotated, NotRequired, TypedDict
 
 
+class NotificationsControllerListNotificationsQueryParamSeverity(str, Enum):
+    HIGH = "high"
+    MEDIUM = "medium"
+    LOW = "low"
+    NONE = "none"
+
+
 class NotificationsControllerListNotificationsRequestTypedDict(TypedDict):
     channels: NotRequired[List[ChannelTypeEnum]]
     r"""Array of channel types"""
@@ -28,7 +36,9 @@ class NotificationsControllerListNotificationsRequestTypedDict(TypedDict):
     r"""Search term (deprecated)"""
     subscriber_ids: NotRequired[List[str]]
     r"""Array of subscriber IDs or a single subscriber ID"""
-    severity: NotRequired[List[str]]
+    severity: NotRequired[
+        List[NotificationsControllerListNotificationsQueryParamSeverity]
+    ]
     r"""Array of severity levels or a single severity level"""
     page: NotRequired[float]
     r"""Page number for pagination"""
@@ -86,7 +96,7 @@ class NotificationsControllerListNotificationsRequest(BaseModel):
     r"""Array of subscriber IDs or a single subscriber ID"""
 
     severity: Annotated[
-        Optional[List[str]],
+        Optional[List[NotificationsControllerListNotificationsQueryParamSeverity]],
         FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
     ] = None
     r"""Array of severity levels or a single severity level"""

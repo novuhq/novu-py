@@ -1468,6 +1468,10 @@ if TYPE_CHECKING:
         IntegrationsControllerUpdateIntegrationByIDResponse,
         IntegrationsControllerUpdateIntegrationByIDResponseTypedDict,
     )
+    from .integrationverificationerrordto import (
+        IntegrationVerificationErrorDto,
+        IntegrationVerificationErrorDtoTypedDict,
+    )
     from .issueintegrationmobilelinkrequestdto import (
         IssueIntegrationMobileLinkRequestDto,
         IssueIntegrationMobileLinkRequestDtoTypedDict,
@@ -1724,6 +1728,7 @@ if TYPE_CHECKING:
         NotificationsControllerGetNotificationResponseTypedDict,
     )
     from .notificationscontroller_listnotificationsop import (
+        NotificationsControllerListNotificationsQueryParamSeverity,
         NotificationsControllerListNotificationsRequest,
         NotificationsControllerListNotificationsRequestTypedDict,
         NotificationsControllerListNotificationsResponse,
@@ -3801,6 +3806,8 @@ __all__ = [
     "IntegrationResponseDtoKind",
     "IntegrationResponseDtoTypedDict",
     "IntegrationTypedDict",
+    "IntegrationVerificationErrorDto",
+    "IntegrationVerificationErrorDtoTypedDict",
     "IntegrationsControllerAutoConfigureIntegrationRequest",
     "IntegrationsControllerAutoConfigureIntegrationRequestTypedDict",
     "IntegrationsControllerAutoConfigureIntegrationResponse",
@@ -4070,6 +4077,7 @@ __all__ = [
     "NotificationsControllerGetNotificationRequestTypedDict",
     "NotificationsControllerGetNotificationResponse",
     "NotificationsControllerGetNotificationResponseTypedDict",
+    "NotificationsControllerListNotificationsQueryParamSeverity",
     "NotificationsControllerListNotificationsRequest",
     "NotificationsControllerListNotificationsRequestTypedDict",
     "NotificationsControllerListNotificationsResponse",
@@ -5952,6 +5960,8 @@ _dynamic_imports: dict[str, str] = {
     "IntegrationsControllerUpdateIntegrationByIDRequestTypedDict": ".integrationscontroller_updateintegrationbyidop",
     "IntegrationsControllerUpdateIntegrationByIDResponse": ".integrationscontroller_updateintegrationbyidop",
     "IntegrationsControllerUpdateIntegrationByIDResponseTypedDict": ".integrationscontroller_updateintegrationbyidop",
+    "IntegrationVerificationErrorDto": ".integrationverificationerrordto",
+    "IntegrationVerificationErrorDtoTypedDict": ".integrationverificationerrordto",
     "IssueIntegrationMobileLinkRequestDto": ".issueintegrationmobilelinkrequestdto",
     "IssueIntegrationMobileLinkRequestDtoTypedDict": ".issueintegrationmobilelinkrequestdto",
     "IssueTelegramMobileLinkResponseDto": ".issuetelegrammobilelinkresponsedto",
@@ -6127,6 +6137,7 @@ _dynamic_imports: dict[str, str] = {
     "NotificationsControllerGetNotificationRequestTypedDict": ".notificationscontroller_getnotificationop",
     "NotificationsControllerGetNotificationResponse": ".notificationscontroller_getnotificationop",
     "NotificationsControllerGetNotificationResponseTypedDict": ".notificationscontroller_getnotificationop",
+    "NotificationsControllerListNotificationsQueryParamSeverity": ".notificationscontroller_listnotificationsop",
     "NotificationsControllerListNotificationsRequest": ".notificationscontroller_listnotificationsop",
     "NotificationsControllerListNotificationsRequestTypedDict": ".notificationscontroller_listnotificationsop",
     "NotificationsControllerListNotificationsResponse": ".notificationscontroller_listnotificationsop",
