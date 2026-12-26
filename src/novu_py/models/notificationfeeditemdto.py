@@ -4,6 +4,7 @@ from __future__ import annotations
 from .actorfeeditemdto import ActorFeedItemDto, ActorFeedItemDtoTypedDict
 from .channeltypeenum import ChannelTypeEnum
 from .messagecta import MessageCTA, MessageCTATypedDict
+from .redactionnotedto import RedactionNoteDto, RedactionNoteDtoTypedDict
 from .subscriberfeedresponsedto import (
     SubscriberFeedResponseDto,
     SubscriberFeedResponseDtoTypedDict,
@@ -92,6 +93,8 @@ class NotificationFeedItemDtoTypedDict(TypedDict):
     r"""Provider-specific overrides used when triggering the notification."""
     tags: NotRequired[Nullable[List[str]]]
     r"""Tags associated with the workflow that triggered the notification."""
+    redaction: NotRequired[RedactionNoteDtoTypedDict]
+    r"""Present when values were hidden or filtered."""
 
 
 class NotificationFeedItemDto(BaseModel):
@@ -193,6 +196,9 @@ class NotificationFeedItemDto(BaseModel):
     tags: OptionalNullable[List[str]] = UNSET
     r"""Tags associated with the workflow that triggered the notification."""
 
+    redaction: Optional[RedactionNoteDto] = None
+    r"""Present when values were hidden or filtered."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
@@ -214,6 +220,7 @@ class NotificationFeedItemDto(BaseModel):
                 "data",
                 "overrides",
                 "tags",
+                "redaction",
             ]
         )
         nullable_fields = set(
