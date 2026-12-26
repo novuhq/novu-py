@@ -68,6 +68,8 @@ class ActivityNotificationStepResponseDtoTypedDict(TypedDict):
     r"""Variants of the step"""
     name: NotRequired[str]
     r"""The name of the step"""
+    step_id: NotRequired[str]
+    r"""The step identifier within its workflow, e.g. email-step"""
     parent_id: NotRequired[Nullable[str]]
     r"""The unique identifier for the parent step"""
 
@@ -111,6 +113,9 @@ class ActivityNotificationStepResponseDto(BaseModel):
     name: Optional[str] = None
     r"""The name of the step"""
 
+    step_id: Annotated[Optional[str], pydantic.Field(alias="stepId")] = None
+    r"""The step identifier within its workflow, e.g. email-step"""
+
     parent_id: Annotated[OptionalNullable[str], pydantic.Field(alias="_parentId")] = (
         UNSET
     )
@@ -130,6 +135,7 @@ class ActivityNotificationStepResponseDto(BaseModel):
                 "template",
                 "variants",
                 "name",
+                "stepId",
                 "_parentId",
             ]
         )

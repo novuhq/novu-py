@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 from .channelsettingsdto import ChannelSettingsDto
+from .redactionnotedto import RedactionNoteDto
 from dataclasses import dataclass, field
 import httpx
 from novu_py.models import NovuError
@@ -65,6 +66,8 @@ class SubscriberResponseDtoErrorData(BaseModel):
     r"""Additional custom data for the subscriber"""
     timezone: OptionalNullable[str] = UNSET
     r"""Timezone of the subscriber"""
+    redaction: Optional[RedactionNoteDto] = None
+    r"""Present when values were hidden or filtered."""
 
 
 @dataclass(unsafe_hash=True)

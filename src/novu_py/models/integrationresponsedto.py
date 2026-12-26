@@ -3,6 +3,10 @@
 from __future__ import annotations
 from .configurationsdto import ConfigurationsDto, ConfigurationsDtoTypedDict
 from .credentialsdto import CredentialsDto, CredentialsDtoTypedDict
+from .integrationverificationerrordto import (
+    IntegrationVerificationErrorDto,
+    IntegrationVerificationErrorDtoTypedDict,
+)
 from .stepfilterdto import StepFilterDto, StepFilterDtoTypedDict
 from enum import Enum
 from novu_py.types import (
@@ -74,6 +78,8 @@ class IntegrationResponseDtoTypedDict(TypedDict):
     r"""Legacy StepFilter conditions. Ignored when `rules` is also set."""
     rules: NotRequired[Nullable[Dict[str, Any]]]
     r"""JSONLogic used at send time to select this integration. Takes precedence over `conditions`."""
+    verification_error: NotRequired[IntegrationVerificationErrorDtoTypedDict]
+    r"""Set when the last connection test of the saved credentials was rejected by the provider. Removed once a later test passes or the credentials change."""
 
 
 class IntegrationResponseDto(BaseModel):
@@ -133,6 +139,12 @@ class IntegrationResponseDto(BaseModel):
     rules: OptionalNullable[Dict[str, Any]] = UNSET
     r"""JSONLogic used at send time to select this integration. Takes precedence over `conditions`."""
 
+    verification_error: Annotated[
+        Optional[IntegrationVerificationErrorDto],
+        pydantic.Field(alias="verificationError"),
+    ] = None
+    r"""Set when the last connection test of the saved credentials was rejected by the provider. Removed once a later test passes or the credentials change."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
@@ -149,6 +161,7 @@ class IntegrationResponseDto(BaseModel):
                 "deletedBy",
                 "conditions",
                 "rules",
+                "verificationError",
             ]
         )
         nullable_fields = set(["rules"])

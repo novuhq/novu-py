@@ -24,9 +24,10 @@ class HmacSecretKeyEncoding(str, Enum):
 
 
 class AuthMethod(str, Enum):
-    r"""Twilio: `apiKey` authenticates with `apiKey` (API Key SID) and `secretKey` (API Key Secret) on behalf of `accountSid`. When omitted, `token` (Auth Token) is used."""
+    r"""Twilio: `apiKey` authenticates with `apiKey` (API Key SID) and `secretKey` (API Key Secret) on behalf of `accountSid`. When omitted, `token` (Auth Token) is used. Amazon SES: `smtp` sends through SES SMTP with `user` and `password` (SMTP credentials) at `host`, or at the region's SES SMTP endpoint. When omitted, `apiKey` and `secretKey` (IAM access key) are used."""
 
     API_KEY = "apiKey"
+    SMTP = "smtp"
 
 
 class TLSOptionsTypedDict(TypedDict):
@@ -44,7 +45,7 @@ class CredentialsDtoTypedDict(TypedDict):
     hmac_secret_key_encoding: NotRequired[HmacSecretKeyEncoding]
     r"""Email webhook: how `secretKey` is interpreted when signing webhook calls. `text` signs with the raw UTF-8 bytes; `base64`/`hex` decode it to binary first (e.g. for AWS KMS)."""
     auth_method: NotRequired[AuthMethod]
-    r"""Twilio: `apiKey` authenticates with `apiKey` (API Key SID) and `secretKey` (API Key Secret) on behalf of `accountSid`. When omitted, `token` (Auth Token) is used."""
+    r"""Twilio: `apiKey` authenticates with `apiKey` (API Key SID) and `secretKey` (API Key Secret) on behalf of `accountSid`. When omitted, `token` (Auth Token) is used. Amazon SES: `smtp` sends through SES SMTP with `user` and `password` (SMTP credentials) at `host`, or at the region's SES SMTP endpoint. When omitted, `apiKey` and `secretKey` (IAM access key) are used."""
     domain: NotRequired[str]
     password: NotRequired[str]
     host: NotRequired[str]
@@ -121,7 +122,7 @@ class CredentialsDto(BaseModel):
     auth_method: Annotated[Optional[AuthMethod], pydantic.Field(alias="authMethod")] = (
         None
     )
-    r"""Twilio: `apiKey` authenticates with `apiKey` (API Key SID) and `secretKey` (API Key Secret) on behalf of `accountSid`. When omitted, `token` (Auth Token) is used."""
+    r"""Twilio: `apiKey` authenticates with `apiKey` (API Key SID) and `secretKey` (API Key Secret) on behalf of `accountSid`. When omitted, `token` (Auth Token) is used. Amazon SES: `smtp` sends through SES SMTP with `user` and `password` (SMTP credentials) at `host`, or at the region's SES SMTP endpoint. When omitted, `apiKey` and `secretKey` (IAM access key) are used."""
 
     domain: Optional[str] = None
 

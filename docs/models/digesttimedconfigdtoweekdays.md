@@ -1,11 +1,11 @@
-# TimedConfigWeekDays
+# DigestTimedConfigDtoWeekDays
 
 ## Example Usage
 
 ```python
-from novu_py.models import TimedConfigWeekDays
+from novu_py.models import DigestTimedConfigDtoWeekDays
 
-value = TimedConfigWeekDays.MONDAY
+value = DigestTimedConfigDtoWeekDays.MONDAY
 ```
 
 

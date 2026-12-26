@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 from .authdto import AuthDto, AuthDtoTypedDict
+from .redactionnotedto import RedactionNoteDto, RedactionNoteDtoTypedDict
 from .workspacedto import WorkspaceDto, WorkspaceDtoTypedDict
 from enum import Enum
 from novu_py.types import (
@@ -14,8 +15,8 @@ from novu_py.types import (
 from novu_py.types.basemodel import current_filtered_dump
 import pydantic
 from pydantic import model_serializer
-from typing import List
-from typing_extensions import Annotated, TypedDict
+from typing import List, Optional
+from typing_extensions import Annotated, NotRequired, TypedDict
 
 
 class Channel(str, Enum):
@@ -150,6 +151,8 @@ class GetChannelConnectionResponseDtoTypedDict(TypedDict):
     r"""The timestamp indicating when the channel endpoint was created, in ISO 8601 format."""
     updated_at: str
     r"""The timestamp indicating when the channel endpoint was last updated, in ISO 8601 format."""
+    redaction: NotRequired[RedactionNoteDtoTypedDict]
+    r"""Present when values were hidden or filtered."""
 
 
 class GetChannelConnectionResponseDto(BaseModel):
@@ -186,11 +189,18 @@ class GetChannelConnectionResponseDto(BaseModel):
     updated_at: Annotated[str, pydantic.Field(alias="updatedAt")]
     r"""The timestamp indicating when the channel endpoint was last updated, in ISO 8601 format."""
 
+    redaction: Optional[RedactionNoteDto] = None
+    r"""Present when values were hidden or filtered."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
+        optional_fields = set(["redaction"])
+        nullable_fields = set(
+            ["channel", "providerId", "integrationIdentifier", "subscriberId"]
+        )
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
@@ -201,9 +211,18 @@ class GetChannelConnectionResponseDto(BaseModel):
             if k not in serialized and n not in serialized and skip_filtered:
                 continue
             val = serialized.get(k, serialized.get(n))
+            is_nullable_and_explicitly_set = (
+                k in nullable_fields
+                and (self.__pydantic_fields_set__.intersection({n}))  # pylint: disable=no-member
+            )
 
             if val != UNSET_SENTINEL:
-                m[k] = val
+                if (
+                    val is not None
+                    or k not in optional_fields
+                    or is_nullable_and_explicitly_set
+                ):
+                    m[k] = val
 
         return m
 

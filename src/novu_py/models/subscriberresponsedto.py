@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 from .channelsettingsdto import ChannelSettingsDto, ChannelSettingsDtoTypedDict
+from .redactionnotedto import RedactionNoteDto, RedactionNoteDtoTypedDict
 from novu_py.types import (
     BaseModel,
     Nullable,
@@ -59,6 +60,8 @@ class SubscriberResponseDtoTypedDict(TypedDict):
     r"""Additional custom data for the subscriber"""
     timezone: NotRequired[Nullable[str]]
     r"""Timezone of the subscriber"""
+    redaction: NotRequired[RedactionNoteDtoTypedDict]
+    r"""Present when values were hidden or filtered."""
 
 
 class SubscriberResponseDto(BaseModel):
@@ -135,6 +138,9 @@ class SubscriberResponseDto(BaseModel):
     timezone: OptionalNullable[str] = UNSET
     r"""Timezone of the subscriber"""
 
+    redaction: Optional[RedactionNoteDto] = None
+    r"""Present when values were hidden or filtered."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
@@ -156,6 +162,7 @@ class SubscriberResponseDto(BaseModel):
                 "__v",
                 "data",
                 "timezone",
+                "redaction",
             ]
         )
         nullable_fields = set(
