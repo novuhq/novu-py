@@ -11,6 +11,7 @@ from .notificationworkflowdto import (
     NotificationWorkflowDto,
     NotificationWorkflowDtoTypedDict,
 )
+from .redactionnotedto import RedactionNoteDto, RedactionNoteDtoTypedDict
 from .redirectdto import RedirectDto, RedirectDtoTypedDict
 from .severitylevelenum import SeverityLevelEnum
 from novu_py.types import (
@@ -77,6 +78,8 @@ class InboxNotificationDtoTypedDict(TypedDict):
     r"""Redirect configuration for the notification"""
     workflow: NotRequired[NotificationWorkflowDtoTypedDict]
     r"""Workflow associated with the notification"""
+    redaction: NotRequired[RedactionNoteDtoTypedDict]
+    r"""Present when values were hidden or filtered."""
 
 
 class InboxNotificationDto(BaseModel):
@@ -163,6 +166,9 @@ class InboxNotificationDto(BaseModel):
     workflow: Optional[NotificationWorkflowDto] = None
     r"""Workflow associated with the notification"""
 
+    redaction: Optional[RedactionNoteDto] = None
+    r"""Present when values were hidden or filtered."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
@@ -183,6 +189,7 @@ class InboxNotificationDto(BaseModel):
                 "data",
                 "redirect",
                 "workflow",
+                "redaction",
             ]
         )
         nullable_fields = set(["snoozedUntil", "readAt", "firstSeenAt", "archivedAt"])
