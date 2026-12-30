@@ -14,6 +14,7 @@ from .activitynotificationtemplateresponsedto import (
     ActivityNotificationTemplateResponseDtoTypedDict,
 )
 from .activitytopicdto import ActivityTopicDto, ActivityTopicDtoTypedDict
+from .redactionnotedto import RedactionNoteDto, RedactionNoteDtoTypedDict
 from .severitylevelenum import SeverityLevelEnum
 from .steptypeenum import StepTypeEnum
 from novu_py.types import (
@@ -74,6 +75,8 @@ class ActivityNotificationResponseDtoTypedDict(TypedDict):
     r"""Criticality of the notification"""
     context_keys: NotRequired[List[str]]
     r"""Context (single or multi) in which the notification was sent"""
+    redaction: NotRequired[RedactionNoteDtoTypedDict]
+    r"""Present when values were hidden or filtered."""
 
 
 class ActivityNotificationResponseDto(BaseModel):
@@ -147,6 +150,9 @@ class ActivityNotificationResponseDto(BaseModel):
     ] = None
     r"""Context (single or multi) in which the notification was sent"""
 
+    redaction: Optional[RedactionNoteDto] = None
+    r"""Present when values were hidden or filtered."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
@@ -172,6 +178,7 @@ class ActivityNotificationResponseDto(BaseModel):
                 "severity",
                 "critical",
                 "contextKeys",
+                "redaction",
             ]
         )
         exclude_none = current_exclude_none()

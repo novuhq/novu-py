@@ -1,0 +1,11 @@
+# ThreadSubscriptionsControllerSubscribeToThreadRequest
+
+
+## Fields
+
+| Field                                                                          | Type                                                                           | Required                                                                       | Description                                                                    |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| `identifier`                                                                   | *str*                                                                          | :heavy_check_mark:                                                             | Agent identifier.                                                              |
+| `integration_identifier`                                                       | *str*                                                                          | :heavy_check_mark:                                                             | Integration identifier.                                                        |
+| `idempotency_key`                                                              | *Optional[str]*                                                                | :heavy_minus_sign:                                                             | A header for idempotency purposes                                              |
+| `subscribe_to_thread_request_dto`                                              | [models.SubscribeToThreadRequestDto](../models/subscribetothreadrequestdto.md) | :heavy_check_mark:                                                             | N/A                                                                            |

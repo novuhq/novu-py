@@ -9,6 +9,7 @@
 * [update](#update) - Update an agent integration
 * [delete](#delete) - Delete an agent integration
 * [call_platform_api](#call_platform_api) - Call the platform's API through an agent integration
+* [subscribe_to_thread](#subscribe_to_thread) - Make the agent follow a thread
 
 ## create
 
@@ -238,6 +239,55 @@ with Novu(
 ### Response
 
 **[models.PlatformAPIControllerCallPlatformAPIResponse](../../models/platformapicontrollercallplatformapiresponse.md)**
+
+### Errors
+
+| Error Type                             | Status Code                            | Content Type                           |
+| -------------------------------------- | -------------------------------------- | -------------------------------------- |
+| models.ErrorDto                        | 414                                    | application/json                       |
+| models.ErrorDto                        | 400, 401, 403, 404, 405, 409, 413, 415 | application/json                       |
+| models.ValidationErrorDto              | 422                                    | application/json                       |
+| models.ErrorDto                        | 500                                    | application/json                       |
+| models.APIError                        | 4XX, 5XX                               | \*/\*                                  |
+
+## subscribe_to_thread
+
+Starts a conversation from a channel message that did not mention the agent. The message goes to `onMessage`, and so does every later message in its thread, whatever the reply policy. Subscribing to the same message again does nothing. Slack only, for agents connected through your own app, behind platform events.
+
+### Example Usage
+
+<!-- UsageSnippet language="python" operationID="ThreadSubscriptionsController_subscribeToThread" method="post" path="/v1/agents/{identifier}/integrations/{integrationIdentifier}/thread-subscriptions" -->
+```python
+from novu_py import Novu
+
+
+with Novu(
+    secret_key="YOUR_SECRET_KEY_HERE",
+) as novu:
+
+    res = novu.agents.integrations.subscribe_to_thread(identifier="<value>", integration_identifier="<value>", subscribe_to_thread_request_dto={
+        "channel_id": "C0123456789",
+        "message_id": "1735290000.000100",
+    })
+
+    # Handle response
+    print(res)
+
+```
+
+### Parameters
+
+| Parameter                                                                         | Type                                                                              | Required                                                                          | Description                                                                       |
+| --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| `identifier`                                                                      | *str*                                                                             | :heavy_check_mark:                                                                | Agent identifier.                                                                 |
+| `integration_identifier`                                                          | *str*                                                                             | :heavy_check_mark:                                                                | Integration identifier.                                                           |
+| `subscribe_to_thread_request_dto`                                                 | [models.SubscribeToThreadRequestDto](../../models/subscribetothreadrequestdto.md) | :heavy_check_mark:                                                                | N/A                                                                               |
+| `idempotency_key`                                                                 | *Optional[str]*                                                                   | :heavy_minus_sign:                                                                | A header for idempotency purposes                                                 |
+| `retries`                                                                         | [Optional[utils.RetryConfig]](../../models/utils/retryconfig.md)                  | :heavy_minus_sign:                                                                | Configuration to override the default retry behavior of the client.               |
+
+### Response
+
+**[models.ThreadSubscriptionsControllerSubscribeToThreadResponse](../../models/threadsubscriptionscontrollersubscribetothreadresponse.md)**
 
 ### Errors
 

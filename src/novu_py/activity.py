@@ -8,13 +8,11 @@ from novu_py.requests import Requests
 from novu_py.types import OptionalNullable, UNSET
 from novu_py.utils import get_security_from_env
 from novu_py.utils.unmarshal_json_response import unmarshal_json_response
-from novu_py.workflowruns import WorkflowRuns
 from typing import Any, Dict, List, Mapping, Optional
 
 
 class Activity(BaseSDK):
     requests: Requests
-    workflow_runs: WorkflowRuns
 
     def __init__(
         self, sdk_config: SDKConfiguration, parent_ref: Optional[object] = None
@@ -25,9 +23,6 @@ class Activity(BaseSDK):
 
     def _init_sdks(self):
         self.requests = Requests(self.sdk_configuration, parent_ref=self.parent_ref)
-        self.workflow_runs = WorkflowRuns(
-            self.sdk_configuration, parent_ref=self.parent_ref
-        )
 
     def track(
         self,

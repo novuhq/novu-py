@@ -14,14 +14,14 @@ class DomainDiagnosticIssueDtoCode(str, Enum):
     DNSBL_LISTED = "dnsbl_listed"
 
 
-class DomainDiagnosticIssueDtoSeverity(str, Enum):
+class Severity(str, Enum):
     WARN = "warn"
     ERROR = "error"
 
 
 class DomainDiagnosticIssueDtoTypedDict(TypedDict):
     code: DomainDiagnosticIssueDtoCode
-    severity: DomainDiagnosticIssueDtoSeverity
+    severity: Severity
     message: str
     fix: str
     r"""Plain-language remediation guidance"""
@@ -30,7 +30,7 @@ class DomainDiagnosticIssueDtoTypedDict(TypedDict):
 class DomainDiagnosticIssueDto(BaseModel):
     code: DomainDiagnosticIssueDtoCode
 
-    severity: DomainDiagnosticIssueDtoSeverity
+    severity: Severity
 
     message: str
 

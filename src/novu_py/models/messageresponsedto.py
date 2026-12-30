@@ -5,6 +5,7 @@ from .channeltypeenum import ChannelTypeEnum
 from .emailblock import EmailBlock, EmailBlockTypedDict
 from .messagecta import MessageCTA, MessageCTATypedDict
 from .messagestatusenum import MessageStatusEnum
+from .redactionnotedto import RedactionNoteDto, RedactionNoteDtoTypedDict
 from .subscriberresponsedto import SubscriberResponseDto, SubscriberResponseDtoTypedDict
 from .workflowresponse import WorkflowResponse, WorkflowResponseTypedDict
 from novu_py.types import (
@@ -105,6 +106,8 @@ class MessageResponseDtoTypedDict(TypedDict):
     r"""Provider specific overrides used when triggering the notification"""
     context_keys: NotRequired[List[str]]
     r"""Context (single or multi) in which the message was sent"""
+    redaction: NotRequired[RedactionNoteDtoTypedDict]
+    r"""Present when values were hidden or filtered."""
 
 
 class MessageResponseDto(BaseModel):
@@ -230,6 +233,9 @@ class MessageResponseDto(BaseModel):
     ] = None
     r"""Context (single or multi) in which the message was sent"""
 
+    redaction: Optional[RedactionNoteDto] = None
+    r"""Present when values were hidden or filtered."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
@@ -261,6 +267,7 @@ class MessageResponseDto(BaseModel):
                 "payload",
                 "overrides",
                 "contextKeys",
+                "redaction",
             ]
         )
         nullable_fields = set(
